@@ -1,0 +1,4781 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS by Mr Neelapu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================================
+   ROOT VARIABLES — Change these to retheme the whole page
+   ============================================================ */
+      :root {
+        --bg: #0f0f13;
+        --surface: #17171f;
+        --surface2: #1e1e2a;
+        --surface3: #252535;
+        --border: #2e2e42;
+        --accent: #7c6af7;
+        --accent2: #f7916a;
+        --accent3: #4fd1c5;
+        --accent4: #f6c90e;
+        --text: #e8e8f0;
+        --text-muted: #8888aa;
+        --text-dim: #555570;
+        --code-bg: #12121a;
+        --green: #4ade80;
+        --red: #f87171;
+        --pink: #f472b6;
+
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "DM Sans", system-ui, sans-serif;
+        --font-code: "JetBrains Mono", "Courier New", monospace;
+
+        --radius: 12px;
+        --radius-sm: 6px;
+        --shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      /* ============================================================
+   RESET & BASE
+   ============================================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-weight: 400;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      /* ============================================================
+   SCROLLBAR
+   ============================================================ */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      /* ============================================================
+   HERO SECTION
+   ============================================================ */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 4rem 2rem;
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 50% -10%,
+            rgba(124, 106, 247, 0.25) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 80% 80%,
+            rgba(247, 145, 106, 0.12) 0%,
+            transparent 50%
+          ),
+          var(--bg);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(124, 106, 247, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(124, 106, 247, 0.05) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(124, 106, 247, 0.15);
+        border: 1px solid rgba(124, 106, 247, 0.3);
+        border-radius: 999px;
+        padding: 6px 18px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 2rem;
+      }
+
+      .hero-badge::before {
+        content: "✦";
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.8rem, 7vw, 6rem);
+        font-weight: 900;
+        line-height: 1.05;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          #fff 0%,
+          var(--accent) 50%,
+          var(--accent2) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-subtitle {
+        font-size: 1.15rem;
+        color: var(--text-muted);
+        max-width: 560px;
+        margin-bottom: 2.5rem;
+        font-weight: 300;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 3rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+
+      .stat {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--accent);
+        display: block;
+      }
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .hero-scroll {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-dim);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(8px);
+        }
+      }
+
+      .hero-scroll::after {
+        content: "↓";
+        font-size: 1.2rem;
+      }
+
+      /* ============================================================
+   NAV / TABLE OF CONTENTS
+   ============================================================ */
+      .toc-wrapper {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(12px);
+        background: rgba(23, 23, 31, 0.92);
+      }
+
+      .toc-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        overflow-x: auto;
+        gap: 0;
+        scrollbar-width: none;
+      }
+
+      .toc-inner::-webkit-scrollbar {
+        display: none;
+      }
+
+      .toc-logo {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--accent);
+        padding: 1rem 1.5rem 1rem 0;
+        border-right: 1px solid var(--border);
+        margin-right: 1rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .toc-inner a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 500;
+        padding: 1rem 0.75rem;
+        white-space: nowrap;
+        transition: color 0.2s;
+        letter-spacing: 0.02em;
+        border-bottom: 2px solid transparent;
+      }
+
+      .toc-inner a:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+
+      /* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+      .main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 2rem 6rem;
+      }
+
+      /* ============================================================
+   SECTION STYLES
+   ============================================================ */
+      .topic-section {
+        margin-top: 5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .topic-section:first-of-type {
+        border-top: none;
+      }
+
+      .section-number {
+        font-family: var(--font-code);
+        font-size: 0.72rem;
+        color: var(--accent);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 900;
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
+        color: #fff;
+      }
+
+      .section-tagline {
+        font-size: 1.05rem;
+        color: var(--text-muted);
+        margin-bottom: 2.5rem;
+        border-left: 3px solid var(--accent);
+        padding-left: 1rem;
+      }
+
+      /* ============================================================
+   INFO CARDS (What, Why, Analogy, etc.)
+   ============================================================ */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+
+      .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+      }
+
+      .card.what::before {
+        background: var(--accent);
+      }
+      .card.why::before {
+        background: var(--accent2);
+      }
+      .card.analogy::before {
+        background: var(--accent3);
+      }
+      .card.mistake::before {
+        background: var(--red);
+      }
+      .card.tip::before {
+        background: var(--accent4);
+      }
+
+      .card-icon {
+        font-size: 1.6rem;
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+
+      .card-title {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+
+      .card.what .card-title {
+        color: var(--accent);
+      }
+      .card.why .card-title {
+        color: var(--accent2);
+      }
+      .card.analogy .card-title {
+        color: var(--accent3);
+      }
+      .card.mistake .card-title {
+        color: var(--red);
+      }
+      .card.tip .card-title {
+        color: var(--accent4);
+      }
+
+      .card p {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .card strong {
+        color: var(--text);
+      }
+
+      /* ============================================================
+   CODE BLOCKS
+   ============================================================ */
+      .code-block {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin: 1.5rem 0;
+        box-shadow: var(--shadow);
+      }
+
+      .code-header {
+        background: var(--surface2);
+        padding: 0.6rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .code-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .code-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .code-dot:nth-child(1) {
+        background: #ff5f57;
+      }
+      .code-dot:nth-child(2) {
+        background: #febc2e;
+      }
+      .code-dot:nth-child(3) {
+        background: #28c840;
+      }
+
+      .code-label {
+        font-family: var(--font-code);
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .code-block pre {
+        padding: 1.5rem;
+        overflow-x: auto;
+        font-family: var(--font-code);
+        font-size: 0.85rem;
+        line-height: 1.75;
+        color: var(--text);
+        tab-size: 2;
+      }
+
+      /* Syntax highlighting via class */
+      .kw {
+        color: #c792ea;
+      } /* keyword: display, position, etc. */
+      .val {
+        color: #f78c6c;
+      } /* value: flex, 10px, red */
+      .sel {
+        color: #82aaff;
+      } /* selector: .box, h1 */
+      .prop {
+        color: #89ddff;
+      } /* property: margin, color */
+      .str {
+        color: #c3e88d;
+      } /* string: "Hello" */
+      .cmt {
+        color: #546e7a;
+        font-style: italic;
+      } /* comment */
+      .num {
+        color: #f78c6c;
+      } /* numbers */
+      .tag {
+        color: #f07178;
+      } /* HTML tags */
+      .attr {
+        color: #ffcb6b;
+      } /* HTML attributes */
+      .pun {
+        color: #89ddff;
+      } /* punctuation */
+
+      /* ============================================================
+   LIVE DEMO BOXES
+   ============================================================ */
+      .demo-wrapper {
+        margin: 1.5rem 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .demo-label {
+        background: var(--surface2);
+        padding: 0.5rem 1rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--green);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .demo-label::before {
+        content: "●";
+        color: var(--green);
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .demo-area {
+        padding: 2rem;
+        background: #fff;
+        min-height: 80px;
+      }
+
+      /* ============================================================
+   SECTION HEADINGS INSIDE TOPICS
+   ============================================================ */
+      .sub-heading {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 2rem 0 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .sub-heading::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 1.2em;
+        background: var(--accent);
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      /* ============================================================
+   COMPARISON TABLE
+   ============================================================ */
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+        font-size: 0.9rem;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+
+      .compare-table th {
+        background: var(--surface2);
+        padding: 0.85rem 1rem;
+        text-align: left;
+        font-family: var(--font-code);
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .compare-table td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-muted);
+        vertical-align: top;
+        line-height: 1.5;
+      }
+
+      .compare-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .compare-table tr:nth-child(even) td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .compare-table td:first-child {
+        font-family: var(--font-code);
+        font-size: 0.82rem;
+        color: var(--accent2);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      /* ============================================================
+   ASSIGNMENT BOX
+   ============================================================ */
+      .assignment {
+        background: linear-gradient(
+          135deg,
+          rgba(124, 106, 247, 0.08),
+          rgba(247, 145, 106, 0.06)
+        );
+        border: 1px solid rgba(124, 106, 247, 0.3);
+        border-radius: var(--radius);
+        padding: 1.75rem;
+        margin: 2rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .assignment::before {
+        content: "📝 MINI ASSIGNMENT";
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+
+      .assignment h4 {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        color: #fff;
+        margin-bottom: 0.75rem;
+      }
+
+      .assignment p,
+      .assignment li {
+        color: var(--text-muted);
+        font-size: 0.92rem;
+      }
+      .assignment ul,
+      .assignment ol {
+        padding-left: 1.5rem;
+        margin-top: 0.5rem;
+      }
+      .assignment li {
+        margin-bottom: 0.35rem;
+      }
+
+      .expected {
+        background: rgba(79, 209, 197, 0.08);
+        border: 1px solid rgba(79, 209, 197, 0.2);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1rem;
+        margin-top: 1rem;
+        font-size: 0.85rem;
+        color: var(--accent3);
+      }
+
+      .expected strong {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+
+      /* ============================================================
+   PRO TIPS
+   ============================================================ */
+      .pro-tip {
+        background: rgba(246, 201, 14, 0.06);
+        border: 1px solid rgba(246, 201, 14, 0.2);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        margin: 1.5rem 0;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .pro-tip-icon {
+        font-size: 1.4rem;
+        flex-shrink: 0;
+        line-height: 1;
+      }
+
+      .pro-tip-content {
+        flex: 1;
+      }
+
+      .pro-tip-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent4);
+        margin-bottom: 0.35rem;
+      }
+
+      .pro-tip p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+      .pro-tip strong {
+        color: var(--text);
+      }
+      .pro-tip code {
+        font-family: var(--font-code);
+        font-size: 0.82rem;
+        background: rgba(246, 201, 14, 0.12);
+        padding: 1px 6px;
+        border-radius: 3px;
+        color: var(--accent4);
+      }
+
+      /* ============================================================
+   COMPARISON SECTION BANNER
+   ============================================================ */
+      .compare-banner {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        margin: 2rem 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .compare-banner-icon {
+        font-size: 2rem;
+      }
+      .compare-banner h3 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        color: #fff;
+        margin-bottom: 0.25rem;
+      }
+      .compare-banner p {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      /* ============================================================
+   VISUAL HINT (describes what user sees)
+   ============================================================ */
+      .visual-hint {
+        background: rgba(130, 170, 255, 0.06);
+        border-left: 3px solid #82aaff;
+        padding: 1rem 1.25rem;
+        margin: 1rem 0;
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      .visual-hint strong {
+        color: #82aaff;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+
+      /* ============================================================
+   INLINE CODE
+   ============================================================ */
+      code {
+        font-family: var(--font-code);
+        font-size: 0.84em;
+        background: var(--surface3);
+        border: 1px solid var(--border);
+        padding: 1px 6px;
+        border-radius: var(--radius-sm);
+        color: var(--accent2);
+      }
+
+      /* ============================================================
+   FINAL PROJECT SECTION
+   ============================================================ */
+      .project-section {
+        margin-top: 6rem;
+        padding: 3rem;
+        background: linear-gradient(
+          135deg,
+          rgba(124, 106, 247, 0.1),
+          rgba(247, 145, 106, 0.07)
+        );
+        border: 1px solid rgba(124, 106, 247, 0.3);
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-section::before {
+        content: "FINAL PROJECT";
+        position: absolute;
+        top: -0.5rem;
+        left: 2rem;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        padding: 4px 14px;
+        border-radius: 999px;
+      }
+
+      .project-section .section-title {
+        font-size: 2rem;
+      }
+
+      /* ============================================================
+   REVISION SECTION
+   ============================================================ */
+      .revision-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 0.75rem;
+        margin: 1.5rem 0;
+      }
+
+      .revision-chip {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        transition: border-color 0.2s;
+      }
+
+      .revision-chip:hover {
+        border-color: var(--accent);
+      }
+
+      .revision-chip strong {
+        display: block;
+        font-family: var(--font-code);
+        font-size: 0.8rem;
+        color: var(--accent);
+        margin-bottom: 0.2rem;
+      }
+
+      /* ============================================================
+   DEMO CSS — actual live examples INSIDE the demo-area
+   ============================================================ */
+
+      /* --- Selector demo --- */
+      .demo-sel-h1 {
+        color: #2563eb;
+        font-size: 1.2rem;
+        font-family: sans-serif;
+      }
+      .demo-sel-p {
+        color: #6b7280;
+        font-family: sans-serif;
+      }
+      .demo-sel-special {
+        color: #dc2626;
+        font-weight: bold;
+        font-family: sans-serif;
+      }
+
+      /* --- Colors demo --- */
+      .demo-colors {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .demo-color-box {
+        width: 80px;
+        height: 50px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: #fff;
+        font-family: monospace;
+        text-align: center;
+        padding: 4px;
+      }
+
+      /* --- Typography demo --- */
+      .demo-typo {
+        font-family: Georgia, serif;
+      }
+      .demo-typo p {
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+
+      /* --- Box Model demo --- */
+      .demo-box-outer {
+        background: #fef3c7;
+        border: 3px dashed #d97706;
+        padding: 20px;
+        display: inline-block;
+      }
+      .demo-box-inner {
+        background: #3b82f6;
+        color: white;
+        padding: 15px 20px;
+        font-family: sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin: 10px;
+        border: 4px solid #1e40af;
+      }
+
+      /* --- Display demo --- */
+      .demo-display {
+        font-family: sans-serif;
+      }
+      .d-block {
+        display: block;
+        background: #dbeafe;
+        border: 2px solid #3b82f6;
+        padding: 8px 12px;
+        margin-bottom: 4px;
+      }
+      .d-inline {
+        display: inline;
+        background: #fce7f3;
+        border: 2px solid #ec4899;
+        padding: 4px 8px;
+      }
+      .d-inblk {
+        display: inline-block;
+        background: #dcfce7;
+        border: 2px solid #22c55e;
+        padding: 8px 12px;
+        width: 120px;
+        text-align: center;
+      }
+
+      /* --- Flex demo --- */
+      .demo-flex-container {
+        display: flex;
+        gap: 8px;
+        background: #f0f9ff;
+        padding: 12px;
+        border: 2px dashed #0ea5e9;
+        border-radius: 6px;
+      }
+      .demo-flex-item {
+        background: #0ea5e9;
+        color: white;
+        padding: 12px 16px;
+        border-radius: 4px;
+        font-family: sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        flex: 1;
+        text-align: center;
+      }
+      .demo-flex-center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        background: #fdf4ff;
+        padding: 12px;
+        border: 2px dashed #a855f7;
+        border-radius: 6px;
+        min-height: 80px;
+      }
+      .demo-flex-center .demo-flex-item {
+        background: #a855f7;
+        flex: none;
+      }
+
+      /* --- Grid demo --- */
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        background: #fff7ed;
+        padding: 12px;
+        border: 2px dashed #f97316;
+        border-radius: 6px;
+      }
+      .demo-grid-item {
+        background: #f97316;
+        color: white;
+        padding: 16px;
+        border-radius: 4px;
+        font-family: sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-align: center;
+      }
+      .demo-grid-span {
+        grid-column: span 2;
+      }
+
+      /* --- Position demo --- */
+      .demo-pos-parent {
+        position: relative;
+        background: #f0fdf4;
+        border: 2px dashed #22c55e;
+        padding: 20px;
+        height: 120px;
+        font-family: sans-serif;
+      }
+      .demo-pos-child {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #22c55e;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .demo-pos-static {
+        background: #dcfce7;
+        padding: 8px 12px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+      }
+
+      /* --- Transform demo --- */
+      .demo-transform-row {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .demo-transform-box {
+        width: 70px;
+        height: 70px;
+        background: #6366f1;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: sans-serif;
+        font-size: 0.7rem;
+        font-weight: 600;
+        border-radius: 6px;
+        text-align: center;
+      }
+      .t-rotate {
+        transform: rotate(25deg);
+      }
+      .t-scale {
+        transform: scale(1.3);
+      }
+      .t-translate {
+        transform: translateX(20px);
+      }
+      .t-skew {
+        transform: skewX(15deg);
+      }
+
+      /* --- Animation demo --- */
+      @keyframes demo-slide {
+        from {
+          transform: translateX(0);
+          background: #ef4444;
+        }
+        to {
+          transform: translateX(80px);
+          background: #3b82f6;
+        }
+      }
+      @keyframes demo-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes demo-pulse-box {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 0.8;
+        }
+      }
+      @keyframes demo-bounce-ball {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-30px);
+        }
+      }
+
+      .demo-anim-row {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        padding-bottom: 10px;
+      }
+
+      .anim-slide-box {
+        width: 60px;
+        height: 50px;
+        background: #ef4444;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 600;
+        font-family: sans-serif;
+        animation: demo-slide 1.5s ease-in-out infinite alternate;
+      }
+      .anim-spin-box {
+        width: 50px;
+        height: 50px;
+        background: #10b981;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.65rem;
+        font-weight: 600;
+        font-family: sans-serif;
+        animation: demo-spin 2s linear infinite;
+      }
+      .anim-pulse-box {
+        width: 60px;
+        height: 50px;
+        background: #f59e0b;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 600;
+        font-family: sans-serif;
+        animation: demo-pulse-box 1s ease-in-out infinite;
+      }
+      .anim-bounce-box {
+        width: 40px;
+        height: 40px;
+        background: #8b5cf6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.65rem;
+        font-weight: 600;
+        font-family: sans-serif;
+        animation: demo-bounce-ball 1s ease-in-out infinite;
+      }
+
+      /* --- Responsive demo --- */
+      .demo-responsive {
+        font-family: sans-serif;
+      }
+      .demo-responsive .card-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .demo-responsive .r-card {
+        background: #e0e7ff;
+        border: 2px solid #6366f1;
+        border-radius: 6px;
+        padding: 12px;
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #4338ca;
+      }
+
+      /* --- Form styling demo --- */
+      .demo-form {
+        font-family: sans-serif;
+      }
+      .demo-form label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 4px;
+      }
+      .demo-form input,
+      .demo-form textarea,
+      .demo-form select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 2px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        background: #fff;
+        color: #111;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+      }
+      .demo-form input:focus,
+      .demo-form textarea:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      }
+      .demo-form button {
+        background: #6366f1;
+        color: white;
+        padding: 10px 22px;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+      .demo-form button:hover {
+        background: #4f46e5;
+        transform: translateY(-1px);
+      }
+
+      /* ============================================================
+   FINAL PROJECT DEMO (Responsive Profile Card)
+   ============================================================ */
+      .project-demo-area {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 3rem 2rem;
+        border-radius: var(--radius);
+        margin: 2rem 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 400px;
+      }
+
+      .profile-card {
+        background: #fff;
+        border-radius: 20px;
+        width: 320px;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        font-family: var(--font-body);
+      }
+
+      .profile-card:hover {
+        transform: translateY(-12px) scale(1.02);
+      }
+
+      .profile-card .card-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+      }
+
+      .profile-avatar {
+        width: 90px;
+        height: 90px;
+        background: rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        border: 4px solid rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        animation: demo-pulse-box 2.5s ease-in-out infinite;
+      }
+
+      .profile-card .card-header h2 {
+        color: #fff;
+        font-size: 1.3rem;
+        font-family: var(--font-display);
+        margin-bottom: 4px;
+      }
+      .profile-card .card-header p {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.85rem;
+      }
+
+      .profile-card .card-body {
+        padding: 1.5rem;
+      }
+
+      .profile-stats {
+        display: flex;
+        justify-content: space-around;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      .p-stat {
+        text-align: center;
+      }
+      .p-stat strong {
+        display: block;
+        font-size: 1.2rem;
+        color: #6366f1;
+        font-family: var(--font-display);
+      }
+      .p-stat span {
+        font-size: 0.72rem;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .profile-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 1.25rem;
+      }
+      .profile-skill-tag {
+        background: #ede9fe;
+        color: #7c3aed;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .profile-btn {
+        display: block;
+        width: 100%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        text-align: center;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        text-decoration: none;
+        border: none;
+        font-family: var(--font-body);
+      }
+      .profile-btn:hover {
+        opacity: 0.9;
+        transform: scale(0.98);
+      }
+
+      /* ============================================================
+   REUSABILITY SECTION DEMO
+   ============================================================ */
+      .demo-reuse {
+        font-family: sans-serif;
+      }
+      .demo-reuse .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+        border: none;
+        margin: 4px;
+        transition: opacity 0.2s;
+      }
+      .demo-reuse .btn:hover {
+        opacity: 0.85;
+      }
+      .demo-reuse .btn-primary {
+        background: #6366f1;
+        color: white;
+      }
+      .demo-reuse .btn-success {
+        background: #22c55e;
+        color: white;
+      }
+      .demo-reuse .btn-danger {
+        background: #ef4444;
+        color: white;
+      }
+      .demo-reuse .btn-sm {
+        padding: 6px 14px;
+        font-size: 0.78rem;
+      }
+      .demo-reuse .btn-lg {
+        padding: 14px 28px;
+        font-size: 1rem;
+      }
+      .demo-reuse .text-center {
+        text-align: center;
+      }
+      .demo-reuse .mt-2 {
+        margin-top: 0.5rem;
+        display: block;
+      }
+      .demo-reuse .card-demo {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        overflow: hidden;
+        max-width: 260px;
+        margin-top: 1rem;
+      }
+      .demo-reuse .card-demo-header {
+        background: #6366f1;
+        padding: 1rem;
+        color: white;
+        font-weight: 600;
+      }
+      .demo-reuse .card-demo-body {
+        padding: 1rem;
+        font-size: 0.85rem;
+        color: #374151;
+      }
+
+      /* ============================================================
+   FOOTER
+   ============================================================ */
+      footer {
+        text-align: center;
+        padding: 4rem 2rem;
+        border-top: 1px solid var(--border);
+        color: var(--text-dim);
+        font-size: 0.85rem;
+      }
+
+      footer strong {
+        color: var(--accent);
+      }
+
+      /* ============================================================
+   UTILITY
+   ============================================================ */
+      .tag-pill {
+        display: inline-block;
+        background: var(--surface3);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px 12px;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin: 2px;
+        font-family: var(--font-code);
+      }
+
+      p {
+        margin-bottom: 1rem;
+        color: var(--text-muted);
+      }
+      p:last-child {
+        margin-bottom: 0;
+      }
+      ul,
+      ol {
+        padding-left: 1.5rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+      li {
+        margin-bottom: 0.35rem;
+      }
+      strong {
+        color: var(--text);
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 2rem 0;
+      }
+
+      .highlight-box {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        margin: 1.5rem 0;
+      }
+
+      .highlight-box h4 {
+        color: #fff;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .step-list {
+        counter-reset: step;
+        list-style: none;
+        padding: 0;
+      }
+      .step-list li {
+        counter-increment: step;
+        padding: 0.75rem 0 0.75rem 3rem;
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        color: var(--text-muted);
+        font-size: 0.92rem;
+      }
+      .step-list li:last-child {
+        border-bottom: none;
+      }
+      .step-list li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        background: var(--accent);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        font-family: var(--font-code);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================================================
+     HERO
+     ========================================================= -->
+    <section class="hero">
+      <div class="hero-badge">Complete Curriculum</div>
+      <h1>CSS Masterclass</h1>
+      <p class="hero-subtitle">
+        From writing your first selector to building fully responsive, animated
+        layouts — explained so simply that a 10-year-old can follow along.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">13</span><span class="stat-label">Topics</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">30+</span
+          ><span class="stat-label">Live Examples</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">13</span
+          ><span class="stat-label">Assignments</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1</span
+          ><span class="stat-label">Final Project</span>
+        </div>
+      </div>
+      <div class="hero-scroll">Scroll to begin</div>
+    </section>
+
+    <!-- =========================================================
+     STICKY NAV
+     ========================================================= -->
+    <nav class="toc-wrapper">
+      <div class="toc-inner">
+        <div class="toc-logo">CSS◆</div>
+        <a href="#basics">Basics</a>
+        <a href="#colors">Colors</a>
+        <a href="#box">Box Model</a>
+        <a href="#display">Display</a>
+        <a href="#flexbox">Flexbox</a>
+        <a href="#grid">Grid</a>
+        <a href="#positioning">Position</a>
+        <a href="#responsive">Responsive</a>
+        <a href="#media">Media Q</a>
+        <a href="#forms">Forms</a>
+        <a href="#transform">Transform</a>
+        <a href="#animations">Animations</a>
+        <a href="#reusability">Reusability</a>
+        <a href="#project">Project</a>
+        <a href="#revision">Revision</a>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+     MAIN CONTENT
+     ========================================================= -->
+    <main class="main">
+      <!-- ==========================================================
+     SECTION 1 — CSS BASICS
+     ========================================================== -->
+      <section id="basics" class="topic-section">
+        <span class="section-number">01 / 13</span>
+        <h2 class="section-title">CSS Basics</h2>
+        <p class="section-tagline">
+          Selectors, Properties, Values &amp; How to Link CSS to HTML
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🎨</span>
+            <div class="card-title">What is CSS?</div>
+            <p>
+              CSS stands for <strong>Cascading Style Sheets</strong>. Think of
+              your HTML as the skeleton of a person — the bones and structure.
+              CSS is the <strong>clothes, hair, and makeup</strong>. It controls
+              how everything looks: colours, sizes, positions, and animations.
+            </p>
+          </div>
+          <div class="card why">
+            <span class="card-icon">🤔</span>
+            <div class="card-title">Why do we use it?</div>
+            <p>
+              Without CSS, every webpage would look like a plain text file —
+              black text on a white page, no colours, no fonts, no layout. CSS
+              lets us make things <strong>beautiful and usable</strong> without
+              touching the HTML structure.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🏠</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Imagine you built a house (HTML). Now you hire an interior
+              designer (CSS). The designer paints the walls, arranges the
+              furniture, hangs curtains — but the walls and rooms
+              <strong>stay the same</strong>. That's CSS!
+            </p>
+          </div>
+        </div>
+
+        <div class="sub-heading">3 Ways to Add CSS</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label"
+              >Method 1 — Inline (avoid this for big projects)</span
+            >
+          </div>
+          <pre><span class="cmt">&lt;!-- Inline: style goes directly on the element --&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">style</span>="<span class="val">color: red; font-size: 18px;</span>"<span class="tag">&gt;</span>Hello World<span class="tag">&lt;/p&gt;</span></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label"
+              >Method 2 — Internal (inside &lt;style&gt; in HTML head)</span
+            >
+          </div>
+          <pre><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;style&gt;</span>
+    <span class="cmt">/* This is a CSS comment. It doesn't show on the page. */</span>
+    <span class="sel">p</span> {
+      <span class="prop">color</span>: <span class="val">red</span>;
+      <span class="prop">font-size</span>: <span class="val">18px</span>;
+    }
+  <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label"
+              >Method 3 — External (RECOMMENDED — separate .css file)</span
+            >
+          </div>
+          <pre><span class="cmt">&lt;!-- In your HTML file's &lt;head&gt; --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>="<span class="str">stylesheet</span>" <span class="attr">href</span>="<span class="str">styles.css</span>"<span class="tag">&gt;</span>
+
+<span class="cmt">/* Then in your styles.css file: */</span>
+<span class="sel">p</span> {
+  <span class="prop">color</span>: <span class="val">red</span>;
+  <span class="prop">font-size</span>: <span class="val">18px</span>;
+}</pre>
+        </div>
+
+        <div class="sub-heading">Selectors — How CSS Finds Elements</div>
+        <p>
+          A <strong>selector</strong> is how CSS says "hey, I'm talking to YOU!"
+          It points at an HTML element so CSS knows which one to style.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Types of Selectors</span>
+          </div>
+          <pre><span class="cmt">/* 1. ELEMENT selector — targets all &lt;h1&gt; tags */</span>
+<span class="sel">h1</span> {
+  <span class="prop">color</span>: <span class="val">blue</span>;
+}
+
+<span class="cmt">/* 2. CLASS selector — targets elements with class="box" */</span>
+<span class="cmt">   (Notice the dot . at the start!)</span>
+<span class="sel">.box</span> {
+  <span class="prop">background-color</span>: <span class="val">yellow</span>;
+}
+
+<span class="cmt">/* 3. ID selector — targets ONE element with id="header" */</span>
+<span class="cmt">   (Notice the # at the start!)</span>
+<span class="sel">#header</span> {
+  <span class="prop">font-size</span>: <span class="val">32px</span>;
+}
+
+<span class="cmt">/* 4. UNIVERSAL selector — targets EVERYTHING on the page */</span>
+<span class="sel">*</span> {
+  <span class="prop">box-sizing</span>: <span class="val">border-box</span>;
+}
+
+<span class="cmt">/* 5. Descendant — targets &lt;p&gt; INSIDE a .card */</span>
+<span class="sel">.card p</span> {
+  <span class="prop">color</span>: <span class="val">gray</span>;
+}
+
+<span class="cmt">/* 6. Pseudo-class — targets a link when you hover over it */</span>
+<span class="sel">a:hover</span> {
+  <span class="prop">color</span>: <span class="val">red</span>;
+}</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Selectors in action</div>
+          <div class="demo-area">
+            <h1 class="demo-sel-h1">I am styled with the h1 selector</h1>
+            <p class="demo-sel-p">
+              I am a regular paragraph — styled with the p selector.
+            </p>
+            <p class="demo-sel-special">
+              I have a special class — I look different!
+            </p>
+          </div>
+        </div>
+
+        <div class="visual-hint">
+          <strong>👁 What you see on screen</strong>
+          The first line is blue and large (h1 selector). The second line is
+          grey (p selector). The third line is red and bold because it has a
+          special class applied to it. Three different selectors, three
+          different looks!
+        </div>
+
+        <div class="sub-heading">CSS Rule Anatomy</div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Breaking Down One CSS Rule</span>
+          </div>
+          <pre><span class="cmt">/*  ↓ SELECTOR — "talk to this element"  */</span>
+<span class="sel">.button</span> {                   <span class="cmt">/* { starts the declaration block */</span>
+  <span class="prop">background-color</span>: <span class="val">blue</span>; <span class="cmt">/* property: value;  ← one declaration */</span>
+  <span class="prop">color</span>: <span class="val">white</span>;           <span class="cmt">/* another property-value pair        */</span>
+  <span class="prop">padding</span>: <span class="val">10px 20px</span>;    <span class="cmt">/* top/bottom: 10px, left/right: 20px */</span>
+}                           <span class="cmt">/* } closes the block                 */</span></pre>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card mistake">
+            <span class="card-icon">⚠️</span>
+            <div class="card-title">Common Mistakes</div>
+            <p>
+              • Forgetting the <strong>semicolon</strong> <code>;</code> after
+              each property<br />
+              • Typing <code>colour</code> instead of <code>color</code> (CSS
+              uses American English)<br />
+              • Using <code>#</code> for class (it's for ID) and
+              <code>.</code> for ID (it's for class)<br />
+              • Forgetting to link the CSS file — nothing will happen!
+            </p>
+          </div>
+          <div class="card tip">
+            <span class="card-icon">⚡</span>
+            <div class="card-title">Pro Tips</div>
+            <p>
+              • Always use <strong>external CSS</strong> in real projects —
+              keeps things organised<br />
+              • Use <strong>classes</strong> most of the time, IDs only when
+              there's exactly one element<br />
+              • Open browser <strong>DevTools</strong> (F12) to experiment with
+              CSS live!
+            </p>
+          </div>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Style Your First Elements</h4>
+          <p>Create an HTML file with:</p>
+          <ol>
+            <li>An <code>&lt;h1&gt;</code> with the text "My First CSS"</li>
+            <li>
+              Two <code>&lt;p&gt;</code> tags — one with class
+              <code>intro</code>, one with class <code>highlight</code>
+            </li>
+            <li>A linked external <code>styles.css</code> file</li>
+          </ol>
+          <p>
+            In CSS: make the h1 purple, make <code>.intro</code> grey, and make
+            <code>.highlight</code> have a yellow background with bold text.
+          </p>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            Purple heading. Grey intro paragraph. Second paragraph with a bright
+            yellow background and bold text.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 2 — COLORS, UNITS, TYPOGRAPHY
+     ========================================================== -->
+      <section id="colors" class="topic-section">
+        <span class="section-number">02 / 13</span>
+        <h2 class="section-title">Colors, Units &amp; Typography</h2>
+        <p class="section-tagline">
+          Making text beautiful and choosing the right sizes
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🌈</span>
+            <div class="card-title">What are CSS Colors?</div>
+            <p>
+              Colors in CSS can be written in multiple ways. They all do the
+              same thing — just different formats. Think of it like saying
+              <strong>"the sky"</strong> vs <strong>"light blue"</strong> vs
+              <strong>"#87CEEB"</strong> — all describe the same color!
+            </p>
+          </div>
+          <div class="card what">
+            <span class="card-icon">📏</span>
+            <div class="card-title">What are CSS Units?</div>
+            <p>
+              Units tell CSS <strong>how big</strong> something should be. Like
+              saying "20 centimetres" — the number alone is meaningless without
+              the unit. CSS has many units for different situations.
+            </p>
+          </div>
+        </div>
+
+        <div class="sub-heading">Color Formats</div>
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">All the ways to write a color</span>
+          </div>
+          <pre><span class="sel">.box</span> {
+  <span class="cmt">/* 1. Named colors — easiest to read */</span>
+  <span class="prop">color</span>: <span class="val">tomato</span>;
+  <span class="prop">color</span>: <span class="val">steelblue</span>;
+
+  <span class="cmt">/* 2. HEX — most common in web design */</span>
+  <span class="cmt">   #RRGGBB — Red, Green, Blue in hex (00–FF) */</span>
+  <span class="prop">color</span>: <span class="val">#ff5733</span>;   <span class="cmt">/* orange-red */</span>
+  <span class="prop">color</span>: <span class="val">#3498db</span>;   <span class="cmt">/* nice blue   */</span>
+
+  <span class="cmt">/* 3. RGB — Red, Green, Blue (0–255) */</span>
+  <span class="prop">color</span>: <span class="val">rgb(255, 87, 51)</span>;
+
+  <span class="cmt">/* 4. RGBA — same as RGB + Alpha (transparency: 0–1) */</span>
+  <span class="prop">background</span>: <span class="val">rgba(255, 87, 51, 0.5)</span>; <span class="cmt">/* 50% transparent */</span>
+
+  <span class="cmt">/* 5. HSL — Hue, Saturation, Lightness (designer-friendly) */</span>
+  <span class="prop">color</span>: <span class="val">hsl(9, 100%, 60%)</span>;
+
+  <span class="cmt">/* 6. CSS Custom Properties (Variables) — BEST PRACTICE */</span>
+  <span class="prop">color</span>: <span class="val">var(--brand-color)</span>;
+}</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Color Formats</div>
+          <div class="demo-area">
+            <div class="demo-colors">
+              <div class="demo-color-box" style="background: #e74c3c">
+                #e74c3c
+              </div>
+              <div class="demo-color-box" style="background: #3498db">
+                #3498db
+              </div>
+              <div class="demo-color-box" style="background: rgb(39, 174, 96)">
+                rgb(39,174,96)
+              </div>
+              <div
+                class="demo-color-box"
+                style="background: rgba(155, 89, 182, 0.7)"
+              >
+                rgba 70%
+              </div>
+              <div
+                class="demo-color-box"
+                style="background: hsl(45, 100%, 51%); color: #333"
+              >
+                hsl(45,100%,51%)
+              </div>
+              <div class="demo-color-box" style="background: tomato">
+                named: tomato
+              </div>
+              <div class="demo-color-box" style="background: steelblue">
+                steelblue
+              </div>
+              <div
+                class="demo-color-box"
+                style="background: linear-gradient(135deg, #667eea, #764ba2)"
+              >
+                gradient
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-heading">CSS Units — How Big Should Things Be?</div>
+
+        <table class="compare-table">
+          <tr>
+            <th>Unit</th>
+            <th>What it means</th>
+            <th>Best used for</th>
+            <th>Example</th>
+          </tr>
+          <tr>
+            <td>px</td>
+            <td>Pixels — fixed size. 1px = 1 dot on screen.</td>
+            <td>Borders, shadows, precise sizing</td>
+            <td><code>font-size: 16px</code></td>
+          </tr>
+          <tr>
+            <td>%</td>
+            <td>Percentage of parent element's size</td>
+            <td>Widths, heights relative to parent</td>
+            <td><code>width: 50%</code></td>
+          </tr>
+          <tr>
+            <td>em</td>
+            <td>Relative to the element's OWN font size</td>
+            <td>Padding, margin, spacing</td>
+            <td><code>padding: 1.5em</code></td>
+          </tr>
+          <tr>
+            <td>rem</td>
+            <td>Relative to the ROOT (html) font size — usually 16px</td>
+            <td>Font sizes (most accessible)</td>
+            <td><code>font-size: 1.25rem</code></td>
+          </tr>
+          <tr>
+            <td>vw</td>
+            <td>1% of the browser window WIDTH</td>
+            <td>Full-width layouts, hero text</td>
+            <td><code>width: 100vw</code></td>
+          </tr>
+          <tr>
+            <td>vh</td>
+            <td>1% of the browser window HEIGHT</td>
+            <td>Full-height sections</td>
+            <td><code>height: 100vh</code></td>
+          </tr>
+          <tr>
+            <td>fr</td>
+            <td>Fraction of available grid space</td>
+            <td>CSS Grid columns/rows</td>
+            <td><code>grid-template-columns: 1fr 2fr</code></td>
+          </tr>
+        </table>
+
+        <div class="sub-heading">Typography — Styling Text</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Typography Properties</span>
+          </div>
+          <pre><span class="sel">p</span> {
+  <span class="cmt">/* Font family — which typeface to use */</span>
+  <span class="prop">font-family</span>: <span class="val">'Georgia', serif</span>;   <span class="cmt">/* serif = has little feet on letters */</span>
+  <span class="prop">font-family</span>: <span class="val">'Arial', sans-serif</span>; <span class="cmt">/* sans-serif = clean, no feet        */</span>
+
+  <span class="cmt">/* Font size — how big */</span>
+  <span class="prop">font-size</span>: <span class="val">18px</span>;    <span class="cmt">/* fixed */</span>
+  <span class="prop">font-size</span>: <span class="val">1.125rem</span>; <span class="cmt">/* better — respects user zoom */</span>
+
+  <span class="cmt">/* Font weight — how bold */</span>
+  <span class="prop">font-weight</span>: <span class="val">400</span>; <span class="cmt">/* normal */</span>
+  <span class="prop">font-weight</span>: <span class="val">700</span>; <span class="cmt">/* bold   */</span>
+  <span class="prop">font-weight</span>: <span class="val">900</span>; <span class="cmt">/* black / extra bold */</span>
+
+  <span class="cmt">/* Line height — space between lines (like notebook lines) */</span>
+  <span class="prop">line-height</span>: <span class="val">1.6</span>;  <span class="cmt">/* 1.6x the font size — very readable */</span>
+
+  <span class="cmt">/* Letter spacing — space between each letter */</span>
+  <span class="prop">letter-spacing</span>: <span class="val">0.05em</span>;
+
+  <span class="cmt">/* Text alignment */</span>
+  <span class="prop">text-align</span>: <span class="val">left</span>;   <span class="cmt">/* or center, right, justify */</span>
+
+  <span class="cmt">/* Text transform */</span>
+  <span class="prop">text-transform</span>: <span class="val">uppercase</span>; <span class="cmt">/* ALL CAPS  */</span>
+  <span class="prop">text-transform</span>: <span class="val">capitalize</span>; <span class="cmt">/* First Letter */</span>
+
+  <span class="cmt">/* Text decoration */</span>
+  <span class="prop">text-decoration</span>: <span class="val">underline</span>;
+  <span class="prop">text-decoration</span>: <span class="val">none</span>; <span class="cmt">/* removes underline from links */</span>
+}</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Typography Styles</div>
+          <div class="demo-area demo-typo">
+            <p
+              style="
+                font-size: 2rem;
+                font-weight: 900;
+                font-family: Georgia, serif;
+                color: #1a1a2e;
+                line-height: 1.1;
+                margin-bottom: 0.5rem;
+              "
+            >
+              Display Heading
+            </p>
+            <p
+              style="
+                font-size: 1rem;
+                font-family: Arial, sans-serif;
+                color: #374151;
+                line-height: 1.7;
+                margin-bottom: 0.5rem;
+              "
+            >
+              This is body text at 1rem / 16px with comfortable line-height of
+              1.7. Notice how lines are spread apart — much easier to read for
+              long paragraphs!
+            </p>
+            <p
+              style="
+                font-size: 0.78rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: #6b7280;
+                font-weight: 600;
+              "
+            >
+              Small caption with tracking
+            </p>
+            <p
+              style="
+                font-family: &quot;Courier New&quot;, monospace;
+                background: #f3f4f6;
+                padding: 8px 12px;
+                border-radius: 4px;
+                font-size: 0.9rem;
+                color: #374151;
+              "
+            >
+              Monospace code text looks like this
+            </p>
+          </div>
+        </div>
+
+        <div class="pro-tip">
+          <div class="pro-tip-icon">⚡</div>
+          <div class="pro-tip-content">
+            <div class="pro-tip-label">Pro Tip — Google Fonts</div>
+            <p>
+              Use <strong>Google Fonts</strong> to add any font for free! Add
+              this in your <code>&lt;head&gt;</code>:<br />
+              <code
+                >&lt;link
+                href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+                rel="stylesheet"&gt;</code
+              ><br />
+              Then use it: <code>font-family: 'Inter', sans-serif;</code>
+            </p>
+          </div>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Create a Styled Article</h4>
+          <p>Create a page that looks like a blog post:</p>
+          <ol>
+            <li>Heading in a serif font, dark colour, large size</li>
+            <li>A subtitle in lighter grey, slightly smaller</li>
+            <li>Body text in a sans-serif font, comfortable 1.7 line-height</li>
+            <li>One word in the text should be bold and a different colour</li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            A page that looks like a real article with a distinguished heading,
+            readable body, and visual hierarchy between heading → subtitle →
+            body text.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 3 — BOX MODEL
+     ========================================================== -->
+      <section id="box" class="topic-section">
+        <span class="section-number">03 / 13</span>
+        <h2 class="section-title">The Box Model</h2>
+        <p class="section-tagline">
+          Every element on a webpage is a box. Seriously — every. single. one.
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">📦</span>
+            <div class="card-title">What is the Box Model?</div>
+            <p>
+              In CSS,
+              <strong>every element is treated as a rectangular box</strong>.
+              That box has four layers — content, padding, border, and margin.
+              Understanding this is the #1 most important concept in CSS layout.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🎁</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Think of a <strong>framed photo</strong>:<br />
+              • The <strong>photo itself</strong> = content<br />
+              • The white <strong>matting</strong> around it = padding<br />
+              • The wooden <strong>frame</strong> = border<br />
+              • Space between frames on a wall = margin
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Box Model Properties</span>
+          </div>
+          <pre><span class="sel">.box</span> {
+  <span class="cmt">/* CONTENT — the actual size of the element */</span>
+  <span class="prop">width</span>:  <span class="val">200px</span>;
+  <span class="prop">height</span>: <span class="val">100px</span>;
+
+  <span class="cmt">/* PADDING — space INSIDE the box (between content and border) */</span>
+  <span class="prop">padding</span>: <span class="val">20px</span>;           <span class="cmt">/* all 4 sides */</span>
+  <span class="prop">padding</span>: <span class="val">10px 20px</span>;      <span class="cmt">/* top/bottom | left/right */</span>
+  <span class="prop">padding</span>: <span class="val">10px 20px 15px 5px</span>; <span class="cmt">/* top | right | bottom | left (clockwise!) */</span>
+  <span class="prop">padding-top</span>: <span class="val">10px</span>;       <span class="cmt">/* individual side */</span>
+
+  <span class="cmt">/* BORDER — the outline around the box */</span>
+  <span class="prop">border</span>: <span class="val">3px solid blue</span>; <span class="cmt">/* thickness | style | color */</span>
+  <span class="prop">border-style</span>: <span class="val">dashed</span>;    <span class="cmt">/* solid, dashed, dotted, double */</span>
+  <span class="prop">border-radius</span>: <span class="val">10px</span>;     <span class="cmt">/* rounds the corners! */</span>
+  <span class="prop">border-radius</span>: <span class="val">50%</span>;      <span class="cmt">/* makes it a circle (if width = height) */</span>
+
+  <span class="cmt">/* MARGIN — space OUTSIDE the box (pushes other elements away) */</span>
+  <span class="prop">margin</span>: <span class="val">20px</span>;            <span class="cmt">/* all sides */</span>
+  <span class="prop">margin</span>: <span class="val">0 auto</span>;          <span class="cmt">/* center a block element horizontally! */</span>
+
+  <span class="cmt">/* CRITICAL: box-sizing — changes HOW width is calculated */</span>
+  <span class="prop">box-sizing</span>: <span class="val">content-box</span>; <span class="cmt">/* default: padding ADDS to width */</span>
+  <span class="prop">box-sizing</span>: <span class="val">border-box</span>;  <span class="cmt">/* BETTER: padding is INCLUDED in width */</span>
+}</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Box Model Layers</div>
+          <div class="demo-area" style="text-align: center; padding: 1.5rem">
+            <div class="demo-box-outer">
+              <span
+                style="
+                  font-family: sans-serif;
+                  font-size: 0.75rem;
+                  color: #92400e;
+                  display: block;
+                  margin-bottom: 8px;
+                  text-align: center;
+                "
+                >↑ margin (outside space)</span
+              >
+              <div
+                style="background: #fbbf24; padding: 12px; text-align: center"
+              >
+                <span
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.72rem;
+                    color: #92400e;
+                    display: block;
+                    margin-bottom: 4px;
+                  "
+                  >↑ padding (inside space)</span
+                >
+                <div class="demo-box-inner">Content is here!</div>
+                <span
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.72rem;
+                    color: #92400e;
+                    display: block;
+                    margin-top: 4px;
+                  "
+                  >↓ border surrounds this</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-hint">
+          <strong>👁 What you see on screen</strong>
+          Yellow area = padding (inside breathing room). Blue box = the content
+          area. Orange dashed border = the border layer. The space around
+          everything = margin. The total visual width of the element is: content
+          + padding + border.
+        </div>
+
+        <div class="highlight-box">
+          <h4>🔑 The Most Important CSS Rule — Set This First!</h4>
+          <p>
+            Always add this to every project. It prevents the box model from
+            being confusing:
+          </p>
+          <div class="code-block" style="margin-top: 1rem">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="code-dot"></div>
+                <div class="code-dot"></div>
+                <div class="code-dot"></div>
+              </div>
+            </div>
+            <pre><span class="cmt">/* This makes ALL elements use border-box sizing */</span>
+<span class="sel">*, *::before, *::after</span> {
+  <span class="prop">box-sizing</span>: <span class="val">border-box</span>;
+}
+
+<span class="cmt">/* WHY? Without this:
+   A div with width:200px + padding:20px = actually 240px wide (BAD!)
+   With border-box: stays exactly 200px (GOOD!)  */</span></pre>
+          </div>
+        </div>
+
+        <div class="card mistake" style="margin: 1.5rem 0">
+          <span class="card-icon">⚠️</span>
+          <div class="card-title">Common Mistakes</div>
+          <p>
+            • <strong>Margin collapsing</strong>: When two vertical margins
+            meet, only the larger one is used — not both added together. This
+            surprises beginners a lot!<br />
+            • Using <code>margin</code> when you want <code>padding</code> (or
+            vice versa)<br />
+            • Not using <code>box-sizing: border-box</code> — elements end up
+            wider than expected<br />
+            • Trying to set margin on inline elements (like
+            <code>&lt;span&gt;</code>) — won't work vertically
+          </p>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Build a Styled Card</h4>
+          <p>Create a "profile card" div with:</p>
+          <ol>
+            <li>
+              Width: 300px, centered on the page with
+              <code>margin: 0 auto</code>
+            </li>
+            <li>Padding: 24px inside</li>
+            <li>A 2px solid grey border</li>
+            <li>Border-radius: 12px (rounded corners)</li>
+            <li>
+              A box-shadow: <code>box-shadow: 0 4px 20px rgba(0,0,0,0.1)</code>
+            </li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            A white card centred on the page with rounded corners, inner
+            padding, a subtle shadow, and a grey border.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 4 — DISPLAY
+     ========================================================== -->
+      <section id="display" class="topic-section">
+        <span class="section-number">04 / 13</span>
+        <h2 class="section-title">Display Property</h2>
+        <p class="section-tagline">
+          block, inline, inline-block, and none — controlling how elements
+          behave in a page flow
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🧱</span>
+            <div class="card-title">What is Display?</div>
+            <p>
+              Every HTML element has a
+              <strong>default display behaviour</strong>. The
+              <code>display</code> property lets us change it. It controls how
+              an element takes up space and interacts with its neighbours.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🚦</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              <strong>block</strong> = a lorry that takes the full road width —
+              nobody can sit beside it.<br />
+              <strong>inline</strong> = a bicycle — sits inside text flow, no
+              forced line break.<br />
+              <strong>inline-block</strong> = a car — inline in traffic but can
+              have a height and width.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Display Values Explained</span>
+          </div>
+          <pre><span class="cmt">/* BLOCK: takes full width, starts on a new line */</span>
+<span class="cmt">   Default for: div, p, h1-h6, section, article */</span>
+<span class="sel">div</span> { <span class="prop">display</span>: <span class="val">block</span>; }
+
+<span class="cmt">/* INLINE: flows with text. Width/height are IGNORED. */</span>
+<span class="cmt">   Default for: span, a, strong, em */</span>
+<span class="sel">span</span> { <span class="prop">display</span>: <span class="val">inline</span>; }
+
+<span class="cmt">/* INLINE-BLOCK: inline flow BUT respects width & height */</span>
+<span class="cmt">   Great for: navigation buttons, icon boxes */</span>
+<span class="sel">.nav-item</span> { <span class="prop">display</span>: <span class="val">inline-block</span>; <span class="prop">width</span>: <span class="val">100px</span>; }
+
+<span class="cmt">/* NONE: hides the element completely (not in page flow) */</span>
+<span class="sel">.hidden</span> { <span class="prop">display</span>: <span class="val">none</span>; }
+
+<span class="cmt">/* FLEX and GRID: covered in next sections! */</span>
+<span class="sel">.container</span> { <span class="prop">display</span>: <span class="val">flex</span>; }
+<span class="sel">.layout</span>    { <span class="prop">display</span>: <span class="val">grid</span>; }</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Display Comparison</div>
+          <div class="demo-area demo-display">
+            <p
+              style="
+                font-family: sans-serif;
+                font-size: 0.8rem;
+                color: #6b7280;
+                margin-bottom: 8px;
+                font-weight: 600;
+              "
+            >
+              BLOCK elements:
+            </p>
+            <div class="d-block">Block 1 — full width, new line</div>
+            <div class="d-block">Block 2 — pushed below</div>
+            <p
+              style="
+                font-family: sans-serif;
+                font-size: 0.8rem;
+                color: #6b7280;
+                margin: 12px 0 8px;
+                font-weight: 600;
+              "
+            >
+              INLINE elements:
+            </p>
+            <span class="d-inline">Inline 1</span>
+            <span class="d-inline">Inline 2</span>
+            <span class="d-inline">Inline 3</span>
+            <p
+              style="
+                font-family: sans-serif;
+                font-size: 0.8rem;
+                color: #6b7280;
+                margin: 12px 0 8px;
+                font-weight: 600;
+              "
+            >
+              INLINE-BLOCK elements (have fixed width, sit side by side):
+            </p>
+            <span class="d-inblk">Block A</span>
+            <span class="d-inblk">Block B</span>
+            <span class="d-inblk">Block C</span>
+          </div>
+        </div>
+
+        <div class="compare-banner">
+          <div class="compare-banner-icon">⚡</div>
+          <div>
+            <h3>Inline vs Block vs Inline-Block — Quick Cheat Sheet</h3>
+            <p>The three behave very differently — here's the comparison:</p>
+          </div>
+        </div>
+
+        <table class="compare-table">
+          <tr>
+            <th>Feature</th>
+            <th>block</th>
+            <th>inline</th>
+            <th>inline-block</th>
+          </tr>
+          <tr>
+            <td>Starts on new line?</td>
+            <td>✅ Yes</td>
+            <td>❌ No</td>
+            <td>❌ No</td>
+          </tr>
+          <tr>
+            <td>Takes full width?</td>
+            <td>✅ Yes</td>
+            <td>❌ Only content</td>
+            <td>❌ Only content</td>
+          </tr>
+          <tr>
+            <td>Accepts width/height?</td>
+            <td>✅ Yes</td>
+            <td>❌ Ignored</td>
+            <td>✅ Yes</td>
+          </tr>
+          <tr>
+            <td>Vertical margin/padding?</td>
+            <td>✅ Works</td>
+            <td>⚠️ Partial</td>
+            <td>✅ Works</td>
+          </tr>
+          <tr>
+            <td>Common elements</td>
+            <td>div, p, h1</td>
+            <td>span, a, strong</td>
+            <td>button, img</td>
+          </tr>
+        </table>
+
+        <div class="assignment">
+          <h4>Task: Navigation Bar with Inline-Block</h4>
+          <p>Create a nav with links that sit side by side:</p>
+          <ol>
+            <li>
+              Create <code>&lt;nav&gt;</code> with 4 <code>&lt;a&gt;</code> tags
+            </li>
+            <li>Set <code>a { display: inline-block; }</code></li>
+            <li>
+              Add padding: 10px 20px, a background colour, and remove the
+              underline
+            </li>
+            <li>Add a hover effect that changes the background</li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            4 pill-shaped buttons sitting side by side in a row, changing colour
+            on hover.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 5 — FLEXBOX
+     ========================================================== -->
+      <section id="flexbox" class="topic-section">
+        <span class="section-number">05 / 13</span>
+        <h2 class="section-title">Flexbox</h2>
+        <p class="section-tagline">
+          The most powerful 1D layout system — align things in rows or columns
+          with ease
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🧲</span>
+            <div class="card-title">What is Flexbox?</div>
+            <p>
+              <strong>Flexbox</strong> (Flexible Box Layout) is a CSS tool that
+              arranges children in a row or column and lets them automatically
+              resize and align. You put <code>display: flex</code> on a parent,
+              and its children (flex items) become flexible.
+            </p>
+          </div>
+          <div class="card why">
+            <span class="card-icon">💡</span>
+            <div class="card-title">Why use Flexbox?</div>
+            <p>
+              Before Flexbox, centering things vertically was a nightmare.
+              Flexbox makes it easy to: align items, distribute space, create
+              nav bars, card rows, and centred hero sections — all in a few
+              lines of CSS.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🚌</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Think of a <strong>bus with flexible seats</strong>. The bus is
+              the flex container. Each passenger is a flex item. You can tell
+              them: sit in a row, spread out evenly, squeeze to one side, or
+              stretch to fill the bus — all from the driver's seat (the parent
+              element).
+            </p>
+          </div>
+        </div>
+
+        <div class="sub-heading">Container Properties (on the parent)</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Flex Container Properties</span>
+          </div>
+          <pre><span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>; <span class="cmt">/* Step 1: ALWAYS needed to activate flexbox! */</span>
+
+  <span class="cmt">/* flex-direction: which direction to lay out children */</span>
+  <span class="prop">flex-direction</span>: <span class="val">row</span>;            <span class="cmt">/* →  default: left to right */</span>
+  <span class="prop">flex-direction</span>: <span class="val">row-reverse</span>;    <span class="cmt">/* ←  right to left */</span>
+  <span class="prop">flex-direction</span>: <span class="val">column</span>;         <span class="cmt">/* ↓  top to bottom */</span>
+  <span class="prop">flex-direction</span>: <span class="val">column-reverse</span>; <span class="cmt">/* ↑  bottom to top */</span>
+
+  <span class="cmt">/* justify-content: align items along the MAIN AXIS */</span>
+  <span class="prop">justify-content</span>: <span class="val">flex-start</span>;    <span class="cmt">/* items at the start (default) */</span>
+  <span class="prop">justify-content</span>: <span class="val">flex-end</span>;      <span class="cmt">/* items at the end */</span>
+  <span class="prop">justify-content</span>: <span class="val">center</span>;        <span class="cmt">/* items in the middle */</span>
+  <span class="prop">justify-content</span>: <span class="val">space-between</span>; <span class="cmt">/* equal gaps BETWEEN items */</span>
+  <span class="prop">justify-content</span>: <span class="val">space-around</span>;  <span class="cmt">/* equal space around items */</span>
+  <span class="prop">justify-content</span>: <span class="val">space-evenly</span>;  <span class="cmt">/* equal space everywhere */</span>
+
+  <span class="cmt">/* align-items: align items along the CROSS AXIS (perpendicular) */</span>
+  <span class="prop">align-items</span>: <span class="val">stretch</span>;   <span class="cmt">/* fill the container height (default) */</span>
+  <span class="prop">align-items</span>: <span class="val">flex-start</span>;<span class="cmt">/* top (for row direction) */</span>
+  <span class="prop">align-items</span>: <span class="val">flex-end</span>;  <span class="cmt">/* bottom */</span>
+  <span class="prop">align-items</span>: <span class="val">center</span>;    <span class="cmt">/* perfectly centred! */</span>
+  <span class="prop">align-items</span>: <span class="val">baseline</span>;  <span class="cmt">/* align text baselines */</span>
+
+  <span class="cmt">/* gap: space between flex items */</span>
+  <span class="prop">gap</span>: <span class="val">16px</span>;              <span class="cmt">/* equal row and column gap */</span>
+  <span class="prop">gap</span>: <span class="val">10px 20px</span>;         <span class="cmt">/* row-gap | column-gap */</span>
+
+  <span class="cmt">/* flex-wrap: what to do if items don't fit in one line */</span>
+  <span class="prop">flex-wrap</span>: <span class="val">nowrap</span>;   <span class="cmt">/* stay in one line (default, may overflow) */</span>
+  <span class="prop">flex-wrap</span>: <span class="val">wrap</span>;     <span class="cmt">/* wrap to next line — ESSENTIAL for responsive */</span>
+}</pre>
+        </div>
+
+        <div class="sub-heading">Item Properties (on the children)</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Flex Item Properties</span>
+          </div>
+          <pre><span class="sel">.item</span> {
+  <span class="cmt">/* flex: shorthand for flex-grow, flex-shrink, flex-basis */</span>
+  <span class="prop">flex</span>: <span class="val">1</span>;       <span class="cmt">/* grow to fill equal space */</span>
+  <span class="prop">flex</span>: <span class="val">2</span>;       <span class="cmt">/* take TWICE as much space as flex:1 items */</span>
+  <span class="prop">flex</span>: <span class="val">0 0 200px</span>; <span class="cmt">/* fixed 200px, don't grow or shrink */</span>
+
+  <span class="cmt">/* align-self: override align-items just for THIS item */</span>
+  <span class="prop">align-self</span>: <span class="val">center</span>;
+  <span class="prop">align-self</span>: <span class="val">flex-end</span>;
+
+  <span class="cmt">/* order: change visual order without changing HTML */</span>
+  <span class="prop">order</span>: <span class="val">-1</span>; <span class="cmt">/* move to beginning */</span>
+  <span class="prop">order</span>: <span class="val">1</span>;  <span class="cmt">/* move to end (default is 0) */</span>
+}</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Flex Row with Gap</div>
+          <div class="demo-area">
+            <div class="demo-flex-container">
+              <div class="demo-flex-item">Item 1</div>
+              <div class="demo-flex-item">Item 2</div>
+              <div class="demo-flex-item">Item 3</div>
+            </div>
+            <p
+              style="
+                font-family: sans-serif;
+                font-size: 0.8rem;
+                color: #6b7280;
+                margin: 12px 0 8px;
+              "
+            >
+              With justify-content: center + align-items: center:
+            </p>
+            <div class="demo-flex-center">
+              <div class="demo-flex-item">Centered!</div>
+              <div class="demo-flex-item">Also here!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-hint">
+          <strong>👁 What you see on screen</strong>
+          Top row: 3 blue boxes sitting side by side, each taking equal width
+          because of <code>flex: 1</code>. Bottom row: 2 purple boxes floating
+          in the centre of the container, both horizontally and vertically
+          centred — just 2 lines of CSS!
+        </div>
+
+        <div class="highlight-box">
+          <h4>🎯 The Most Useful Flex Combo — Centering Anything</h4>
+          <div class="code-block" style="margin-top: 1rem">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="code-dot"></div>
+                <div class="code-dot"></div>
+                <div class="code-dot"></div>
+              </div>
+            </div>
+            <pre><span class="cmt">/* CENTER anything in a container — works every time! */</span>
+<span class="sel">.center-me</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">justify-content</span>: <span class="val">center</span>; <span class="cmt">/* horizontal center */</span>
+  <span class="prop">align-items</span>: <span class="val">center</span>;    <span class="cmt">/* vertical center   */</span>
+  <span class="prop">min-height</span>: <span class="val">100vh</span>;       <span class="cmt">/* full viewport height */</span>
+}</pre>
+          </div>
+        </div>
+
+        <div class="pro-tip">
+          <div class="pro-tip-icon">⚡</div>
+          <div class="pro-tip-content">
+            <div class="pro-tip-label">Pro Tip — Main Axis vs Cross Axis</div>
+            <p>
+              The <strong>main axis</strong> is the direction set by
+              <code>flex-direction</code>. <code>justify-content</code> always
+              works along the main axis. <code>align-items</code> always works
+              along the <strong>cross axis</strong> (perpendicular to main).
+              When you switch to <code>column</code>, the axes flip — this trips
+              up beginners a lot!
+            </p>
+          </div>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Flex Navigation Bar</h4>
+          <p>Build a navbar using flexbox:</p>
+          <ol>
+            <li>
+              A <code>&lt;nav&gt;</code> with
+              <code
+                >display: flex; justify-content: space-between; align-items:
+                center;</code
+              >
+            </li>
+            <li>Left side: a logo/brand name</li>
+            <li>Right side: 3 navigation links as a flex row with gap</li>
+            <li>Height: 64px, background colour of your choice</li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            A horizontal navbar with the logo on the left, 3 links on the right
+            — both vertically centered within the bar. Looks like a real website
+            header!
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 6 — CSS GRID
+     ========================================================== -->
+      <section id="grid" class="topic-section">
+        <span class="section-number">06 / 13</span>
+        <h2 class="section-title">CSS Grid</h2>
+        <p class="section-tagline">
+          The best 2D layout system — rows AND columns at the same time
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🗂️</span>
+            <div class="card-title">What is CSS Grid?</div>
+            <p>
+              CSS Grid is a layout system that lets you place elements in
+              <strong>rows AND columns</strong> simultaneously. Think of it like
+              a spreadsheet — you define how many rows and columns exist, then
+              place content in specific cells.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🏙️</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Imagine a <strong>city block</strong>. The streets define rows and
+              columns. Each building occupies one or more blocks. The city
+              planner (you) decides how wide the roads are and how many there
+              are. <strong>Grid = city planning for your webpage.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="sub-heading">Grid Container Properties</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">CSS Grid — Container Setup</span>
+          </div>
+          <pre><span class="sel">.grid-container</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>; <span class="cmt">/* Step 1: activate grid! */</span>
+
+  <span class="cmt">/* Define columns: how many, how wide */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">200px 200px 200px</span>; <span class="cmt">/* 3 fixed-width cols */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">1fr 1fr 1fr</span>;       <span class="cmt">/* 3 equal-width cols */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">repeat(3, 1fr)</span>;    <span class="cmt">/* same as above! */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">2fr 1fr</span>;           <span class="cmt">/* 2/3 | 1/3 split */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">250px 1fr</span>;         <span class="cmt">/* sidebar | main */</span>
+
+  <span class="cmt">/* Define rows */</span>
+  <span class="prop">grid-template-rows</span>: <span class="val">100px auto 60px</span>; <span class="cmt">/* header | content | footer */</span>
+
+  <span class="cmt">/* Gap between cells */</span>
+  <span class="prop">gap</span>: <span class="val">20px</span>;
+  <span class="prop">column-gap</span>: <span class="val">20px</span>;
+  <span class="prop">row-gap</span>: <span class="val">10px</span>;
+
+  <span class="cmt">/* Responsive auto-fill — items wrap automatically! */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">repeat(auto-fill, minmax(200px, 1fr))</span>;
+  <span class="cmt">/* ↑ Magic line: creates as many 200px columns as fit, expanding to fill space */</span>
+
+  <span class="cmt">/* Align all items */</span>
+  <span class="prop">justify-items</span>: <span class="val">center</span>;  <span class="cmt">/* horizontal inside cells */</span>
+  <span class="prop">align-items</span>: <span class="val">center</span>;    <span class="cmt">/* vertical inside cells   */</span>
+}</pre>
+        </div>
+
+        <div class="sub-heading">Grid Item Placement</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Placing items in specific spots</span>
+          </div>
+          <pre><span class="sel">.item-wide</span> {
+  <span class="cmt">/* Span across multiple columns */</span>
+  <span class="prop">grid-column</span>: <span class="val">span 2</span>;    <span class="cmt">/* takes up 2 columns */</span>
+  <span class="prop">grid-column</span>: <span class="val">span 3</span>;    <span class="cmt">/* takes up 3 columns (full row if 3 cols) */</span>
+  <span class="prop">grid-row</span>: <span class="val">span 2</span>;       <span class="cmt">/* takes up 2 rows */</span>
+
+  <span class="cmt">/* Place at exact position using line numbers */</span>
+  <span class="prop">grid-column</span>: <span class="val">1 / 3</span>; <span class="cmt">/* start at line 1, end at line 3 */</span>
+  <span class="prop">grid-row</span>: <span class="val">2 / 4</span>;    <span class="cmt">/* start at row 2, end at row 4 */</span>
+}
+
+<span class="cmt">/* Named areas — like a blueprint of your layout! */</span>
+<span class="sel">.layout</span> {
+  <span class="prop">grid-template-areas</span>:
+    <span class="str">"header header header"</span>
+    <span class="str">"sidebar main main"</span>
+    <span class="str">"footer footer footer"</span>;
+}
+<span class="sel">.header</span>  { <span class="prop">grid-area</span>: <span class="val">header</span>; }
+<span class="sel">.sidebar</span> { <span class="prop">grid-area</span>: <span class="val">sidebar</span>; }
+<span class="sel">.main</span>    { <span class="prop">grid-area</span>: <span class="val">main</span>; }
+<span class="sel">.footer</span>  { <span class="prop">grid-area</span>: <span class="val">footer</span>; }</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">
+            Live Output — 3-Column Grid with Spanning
+          </div>
+          <div class="demo-area">
+            <div class="demo-grid">
+              <div class="demo-grid-item demo-grid-span">
+                Header (spans 2 cols)
+              </div>
+              <div class="demo-grid-item">Col 3</div>
+              <div class="demo-grid-item">Item A</div>
+              <div class="demo-grid-item">Item B</div>
+              <div class="demo-grid-item">Item C</div>
+              <div class="demo-grid-item demo-grid-span">
+                Footer (spans 2 cols)
+              </div>
+              <div class="demo-grid-item">Last</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-banner">
+          <div class="compare-banner-icon">🥊</div>
+          <div>
+            <h3>Flexbox vs Grid — When to use which?</h3>
+            <p>Both are layout tools but they shine in different situations.</p>
+          </div>
+        </div>
+
+        <table class="compare-table">
+          <tr>
+            <th>Dimension</th>
+            <th>Flexbox ✅</th>
+            <th>Grid ✅</th>
+          </tr>
+          <tr>
+            <td>Works in</td>
+            <td>1 dimension (row OR column)</td>
+            <td>2 dimensions (row AND column)</td>
+          </tr>
+          <tr>
+            <td>Best for</td>
+            <td>Nav bars, button rows, centering</td>
+            <td>Page layouts, dashboards, card grids</td>
+          </tr>
+          <tr>
+            <td>Items control</td>
+            <td>Items decide how much space they take</td>
+            <td>Container defines all the tracks</td>
+          </tr>
+          <tr>
+            <td>Content driven?</td>
+            <td>✅ Items drive layout size</td>
+            <td>❌ Layout drives item placement</td>
+          </tr>
+          <tr>
+            <td>Responsive</td>
+            <td>Good with flex-wrap</td>
+            <td>Great with auto-fill/minmax</td>
+          </tr>
+          <tr>
+            <td>Real use case</td>
+            <td>Navbar, form labels, hero section</td>
+            <td>Blog layout, image gallery, dashboard</td>
+          </tr>
+        </table>
+
+        <div class="pro-tip">
+          <div class="pro-tip-icon">💡</div>
+          <div class="pro-tip-content">
+            <div class="pro-tip-label">The Golden Rule</div>
+            <p>
+              Use <strong>Flexbox</strong> when you want a row or column of
+              things to flow and adapt. Use <strong>Grid</strong> when you're
+              designing a structured 2D layout and need precise control over
+              rows and columns. In practice,
+              <strong>use both together</strong> — Grid for the page layout,
+              Flexbox for components inside grid cells.
+            </p>
+          </div>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Responsive Photo Gallery</h4>
+          <p>Create a grid-based photo gallery:</p>
+          <ol>
+            <li>A container with <code>display: grid</code></li>
+            <li>
+              Use
+              <code
+                >grid-template-columns: repeat(auto-fill, minmax(180px,
+                1fr))</code
+              >
+            </li>
+            <li>
+              Add 8 divs with different background colors (pretend they're
+              images)
+            </li>
+            <li>
+              Each "photo" should be 180px tall with border-radius and a label
+              inside
+            </li>
+            <li>
+              Make one photo span 2 columns with
+              <code>grid-column: span 2</code>
+            </li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            A responsive gallery that automatically adjusts columns as the
+            window resizes. Resize your browser — the layout adapts! One photo
+            is wider than the others.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 7 — POSITIONING
+     ========================================================== -->
+      <section id="positioning" class="topic-section">
+        <span class="section-number">07 / 13</span>
+        <h2 class="section-title">Positioning</h2>
+        <p class="section-tagline">
+          static, relative, absolute, fixed, sticky — escape the normal page
+          flow
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">📌</span>
+            <div class="card-title">What is Positioning?</div>
+            <p>
+              By default, elements stack vertically (normal flow).
+              <strong>CSS position</strong> lets you break elements out of this
+              flow and place them exactly where you want — like a sticky note on
+              top of a page.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🗺️</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              <strong>static</strong> = standing in a queue — you stay in
+              order.<br />
+              <strong>relative</strong> = you step slightly to the left of your
+              spot.<br />
+              <strong>absolute</strong> = you teleport to any corner of the
+              room.<br />
+              <strong>fixed</strong> = you float in the air and don't move when
+              the room scrolls.<br />
+              <strong>sticky</strong> = you walk with the group but freeze when
+              you reach a wall.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Position Values — All 5</span>
+          </div>
+          <pre><span class="cmt">/* 1. STATIC — the default. Can't use top/left/right/bottom */</span>
+<span class="sel">.box</span> { <span class="prop">position</span>: <span class="val">static</span>; }
+
+<span class="cmt">/* 2. RELATIVE — moves RELATIVE to its normal position */</span>
+<span class="cmt">   Original space is PRESERVED (a gap remains) */</span>
+<span class="sel">.shifted</span> {
+  <span class="prop">position</span>: <span class="val">relative</span>;
+  <span class="prop">top</span>: <span class="val">20px</span>;   <span class="cmt">/* moves DOWN 20px from where it normally would be */</span>
+  <span class="prop">left</span>: <span class="val">30px</span>;  <span class="cmt">/* moves RIGHT 30px */</span>
+}
+
+<span class="cmt">/* 3. ABSOLUTE — positions relative to nearest POSITIONED ancestor */</span>
+<span class="cmt">   (ancestor must have position: relative/absolute/fixed/sticky) */</span>
+<span class="cmt">   Removed from normal flow — no space is reserved for it! */</span>
+<span class="sel">.badge</span> {
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">top</span>: <span class="val">10px</span>;
+  <span class="prop">right</span>: <span class="val">10px</span>; <span class="cmt">/* top-right corner of its positioned parent */</span>
+}
+
+<span class="cmt">/* 4. FIXED — positioned relative to the BROWSER WINDOW */</span>
+<span class="cmt">   Stays in place even when you scroll the page! */</span>
+<span class="sel">.sticky-nav</span> {
+  <span class="prop">position</span>: <span class="val">fixed</span>;
+  <span class="prop">top</span>: <span class="val">0</span>;
+  <span class="prop">left</span>: <span class="val">0</span>;
+  <span class="prop">width</span>: <span class="val">100%</span>;
+}
+
+<span class="cmt">/* 5. STICKY — relative until it hits the viewport edge, then fixed */</span>
+<span class="sel">.section-header</span> {
+  <span class="prop">position</span>: <span class="val">sticky</span>;
+  <span class="prop">top</span>: <span class="val">0</span>; <span class="cmt">/* sticks to top of viewport when reached */</span>
+}</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">
+            Live Output — Absolute inside Relative parent
+          </div>
+          <div class="demo-area">
+            <div class="demo-pos-parent">
+              <div class="demo-pos-static">Normal content (static)</div>
+              <div class="demo-pos-child">absolute: top-right corner</div>
+              <p
+                style="
+                  font-family: sans-serif;
+                  font-size: 0.8rem;
+                  color: #6b7280;
+                  margin-top: 8px;
+                "
+              >
+                The green badge (absolute) is pinned to the top-right corner of
+                its green-border parent (relative). The parent's border is the
+                reference point.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-banner">
+          <div class="compare-banner-icon">🎯</div>
+          <div>
+            <h3>Relative vs Absolute — The Crucial Difference</h3>
+            <p>
+              This confusion trips up almost every beginner. Here's the key
+              distinction:
+            </p>
+          </div>
+        </div>
+
+        <table class="compare-table">
+          <tr>
+            <th>Property</th>
+            <th>Relative</th>
+            <th>Absolute</th>
+          </tr>
+          <tr>
+            <td>Reference point</td>
+            <td>Its own normal position</td>
+            <td>Nearest positioned ancestor (or &lt;body&gt;)</td>
+          </tr>
+          <tr>
+            <td>Space in flow?</td>
+            <td>✅ Yes — gap stays</td>
+            <td>❌ No — floats above, no gap</td>
+          </tr>
+          <tr>
+            <td>Common use</td>
+            <td>Slight offsets, z-index context</td>
+            <td>Tooltips, badges, dropdowns, overlays</td>
+          </tr>
+          <tr>
+            <td>Parent needed?</td>
+            <td>No</td>
+            <td>✅ Parent needs position: relative</td>
+          </tr>
+        </table>
+
+        <div class="highlight-box">
+          <h4>🔑 The Absolute + Relative Pattern</h4>
+          <p>
+            To position a badge on a card corner: give the <strong>card</strong>
+            <code>position: relative</code> and the <strong>badge</strong>
+            <code>position: absolute</code>. The badge will position itself
+            inside the card, not the whole page.
+          </p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">z-index — Who's on top?</span>
+          </div>
+          <pre><span class="cmt">/* z-index controls the STACKING ORDER of positioned elements */</span>
+<span class="cmt">   Higher number = in front. Only works on positioned elements! */</span>
+<span class="sel">.modal</span>    { <span class="prop">position</span>: <span class="val">fixed</span>; <span class="prop">z-index</span>: <span class="val">1000</span>; } <span class="cmt">/* on top of everything */</span>
+<span class="sel">.overlay</span>  { <span class="prop">position</span>: <span class="val">fixed</span>; <span class="prop">z-index</span>: <span class="val">999</span>; }  <span class="cmt">/* just below modal */</span>
+<span class="sel">.dropdown</span> { <span class="prop">position</span>: <span class="val">absolute</span>; <span class="prop">z-index</span>: <span class="val">10</span>; } <span class="cmt">/* above other content */</span></pre>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Image Card with Overlay Badge</h4>
+          <ol>
+            <li>
+              Create a card div with
+              <code>position: relative; width: 280px;</code>
+            </li>
+            <li>Inside: a coloured rectangle (the "image") 200px tall</li>
+            <li>
+              Add a badge div (e.g. "NEW") with
+              <code>position: absolute; top: 12px; right: 12px;</code>
+            </li>
+            <li>
+              Style the badge: background colour, white text, padding,
+              border-radius
+            </li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            A coloured box with a small "NEW" pill badge floating in the
+            top-right corner, neatly positioned using absolute + relative.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 8 — RESPONSIVE DESIGN
+     ========================================================== -->
+      <section id="responsive" class="topic-section">
+        <span class="section-number">08 / 13</span>
+        <h2 class="section-title">Responsive Design</h2>
+        <p class="section-tagline">
+          Making your website look great on every screen — phone, tablet,
+          desktop
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">📱</span>
+            <div class="card-title">What is Responsive Design?</div>
+            <p>
+              <strong>Responsive design</strong> means your website
+              automatically adjusts its layout, sizes, and content to look good
+              on any screen size — from a small phone to a giant TV. It's not
+              about making a different website, it's about making one website
+              that <strong>bends and adapts</strong>.
+            </p>
+          </div>
+          <div class="card why">
+            <span class="card-icon">🌍</span>
+            <div class="card-title">Why does it matter?</div>
+            <p>
+              Over <strong>60% of web traffic</strong> comes from mobile
+              devices. If your site only looks good on desktop, you're losing
+              more than half your visitors. Google also ranks mobile-friendly
+              sites higher in search results!
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">💧</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Think of <strong>water</strong>. Pour it into a glass — it becomes
+              a cylinder. Pour it into a bowl — it becomes a circle. Same water,
+              different containers. Responsive design means your content is like
+              water: it <strong>flows into any container beautifully</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="sub-heading">
+          The Viewport Meta Tag — REQUIRED for Mobile!
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label"
+              >Add this to every HTML file's &lt;head&gt;</span
+            >
+          </div>
+          <pre><span class="cmt">&lt;!-- Without this, mobile browsers zoom out to show the full desktop site --&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>="<span class="str">viewport</span>"
+      <span class="attr">content</span>="<span class="str">width=device-width, initial-scale=1.0</span>"<span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- Explanation:
+  width=device-width: match the actual screen width
+  initial-scale=1.0 : don't zoom in or out by default --&gt;</span></pre>
+        </div>
+
+        <div class="sub-heading">Responsive Techniques</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">CSS Tricks for Responsive Design</span>
+          </div>
+          <pre><span class="cmt">/* 1. Relative units — sizes that adapt */</span>
+<span class="sel">.hero-text</span> {
+  <span class="prop">font-size</span>: <span class="val">clamp(1.5rem, 5vw, 4rem)</span>;
+  <span class="cmt">/* clamp(min, preferred, max) — grows with screen but has limits! */</span>
+}
+
+<span class="cmt">/* 2. max-width — content doesn't stretch too wide on huge screens */</span>
+<span class="sel">.container</span> {
+  <span class="prop">max-width</span>: <span class="val">1200px</span>;
+  <span class="prop">margin</span>: <span class="val">0 auto</span>; <span class="cmt">/* center it */</span>
+  <span class="prop">padding</span>: <span class="val">0 1rem</span>; <span class="cmt">/* side padding on small screens */</span>
+}
+
+<span class="cmt">/* 3. Flexible images — never overflow their container */</span>
+<span class="sel">img</span> {
+  <span class="prop">max-width</span>: <span class="val">100%</span>;
+  <span class="prop">height</span>: <span class="val">auto</span>;
+}
+
+<span class="cmt">/* 4. Flex-wrap — items stack when they don't fit */</span>
+<span class="sel">.card-row</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">flex-wrap</span>: <span class="val">wrap</span>;
+  <span class="prop">gap</span>: <span class="val">1rem</span>;
+}
+<span class="sel">.card-row .card</span> {
+  <span class="prop">flex</span>: <span class="val">1 1 280px</span>; <span class="cmt">/* grow, shrink, minimum width 280px */</span>
+}
+
+<span class="cmt">/* 5. CSS Grid auto-fill — most elegant responsive layout! */</span>
+<span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="val">repeat(auto-fill, minmax(250px, 1fr))</span>;
+  <span class="prop">gap</span>: <span class="val">1rem</span>;
+}</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">
+            Live Output — Responsive Card Row (resize your window!)
+          </div>
+          <div class="demo-area demo-responsive">
+            <div class="card-row">
+              <div class="r-card">📦 Card One</div>
+              <div class="r-card">🎨 Card Two</div>
+              <div class="r-card">🚀 Card Three</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-hint">
+          <strong>👁 What you see on screen</strong>
+          On wide screens: 3 cards in a row. On narrow screens: they stack into
+          a column automatically because of <code>flex-wrap: wrap</code> and
+          <code>flex: 1 1 120px</code>. No media query needed for this basic
+          wrapping behaviour!
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Responsive Container Layout</h4>
+          <ol>
+            <li>
+              Create a <code>.container</code> with
+              <code>max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;</code>
+            </li>
+            <li>Inside: a flex row with 3 "feature" cards</li>
+            <li>
+              Each card: <code>flex: 1 1 220px</code> — they'll stack on small
+              screens automatically
+            </li>
+            <li>
+              Use <code>clamp(1rem, 3vw, 1.5rem)</code> for the heading font
+              size
+            </li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            3 cards in a row on desktop, 2 on tablet, 1 per row on mobile.
+            Heading text grows and shrinks with the viewport.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 9 — MEDIA QUERIES
+     ========================================================== -->
+      <section id="media" class="topic-section">
+        <span class="section-number">09 / 13</span>
+        <h2 class="section-title">Media Queries</h2>
+        <p class="section-tagline">
+          Write different CSS rules for different screen sizes
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🔎</span>
+            <div class="card-title">What are Media Queries?</div>
+            <p>
+              A <strong>media query</strong> is a conditional CSS rule that says
+              "only apply this CSS if the screen is a certain size." Think of it
+              like an IF statement in programming, but for screen dimensions.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🌡️</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Like a <strong>thermostat</strong> — "IF temperature drops below
+              18°C, turn on the heater." Media queries say: "IF screen width is
+              below 768px, change to a column layout." Same concept —
+              <strong>react to conditions.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Media Query Syntax + Breakpoints</span>
+          </div>
+          <pre><span class="cmt">/* SYNTAX: @media (condition) { CSS rules } */</span>
+
+<span class="cmt">/* COMMON BREAKPOINTS (screen width thresholds): */</span>
+<span class="cmt">   Mobile:   0–767px
+   Tablet:   768px–1023px
+   Desktop:  1024px+
+   Wide:     1280px+         */</span>
+
+<span class="cmt">/* --- MOBILE FIRST APPROACH (RECOMMENDED!) --- */</span>
+<span class="cmt">   Write default CSS for MOBILE first, then add bigger screen styles */</span>
+
+<span class="sel">.container</span> {
+  <span class="cmt">/* Mobile: single column */</span>
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">flex-direction</span>: <span class="val">column</span>;
+  <span class="prop">padding</span>: <span class="val">1rem</span>;
+}
+
+<span class="cmt">/* Tablet and up */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="val">768px</span>) {
+  <span class="sel">.container</span> {
+    <span class="prop">flex-direction</span>: <span class="val">row</span>;
+    <span class="prop">padding</span>: <span class="val">2rem</span>;
+  }
+}
+
+<span class="cmt">/* Desktop and up */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="val">1024px</span>) {
+  <span class="sel">.container</span> {
+    <span class="prop">max-width</span>: <span class="val">1200px</span>;
+    <span class="prop">margin</span>: <span class="val">0 auto</span>;
+    <span class="prop">padding</span>: <span class="val">3rem</span>;
+  }
+}
+
+<span class="cmt">/* --- DESKTOP FIRST (alternative) --- */</span>
+<span class="kw">@media</span> (<span class="prop">max-width</span>: <span class="val">767px</span>) { <span class="cmt">/* only mobile */</span> }
+
+<span class="cmt">/* --- OTHER QUERY TYPES --- */</span>
+<span class="kw">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="val">dark</span>)  { <span class="cmt">/* user has dark mode on */</span> }
+<span class="kw">@media</span> (<span class="prop">orientation</span>: <span class="val">landscape</span>)      { <span class="cmt">/* phone rotated */</span> }
+<span class="kw">@media</span> (<span class="prop">prefers-reduced-motion</span>: <span class="val">reduce</span>) { <span class="cmt">/* user wants no animations */</span> }</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Full Responsive Layout Example</span>
+          </div>
+          <pre><span class="cmt">/* Base (mobile first) */</span>
+<span class="sel">.page-layout</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-areas</span>:
+    <span class="str">"header"</span>
+    <span class="str">"nav"</span>
+    <span class="str">"main"</span>
+    <span class="str">"sidebar"</span>
+    <span class="str">"footer"</span>;
+}
+
+<span class="cmt">/* Tablet */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="val">768px</span>) {
+  <span class="sel">.page-layout</span> {
+    <span class="prop">grid-template-columns</span>: <span class="val">1fr 1fr</span>;
+    <span class="prop">grid-template-areas</span>:
+      <span class="str">"header  header"</span>
+      <span class="str">"nav     nav"</span>
+      <span class="str">"main    sidebar"</span>
+      <span class="str">"footer  footer"</span>;
+  }
+}
+
+<span class="cmt">/* Desktop */</span>
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="val">1024px</span>) {
+  <span class="sel">.page-layout</span> {
+    <span class="prop">grid-template-columns</span>: <span class="val">200px 1fr 300px</span>;
+    <span class="prop">grid-template-areas</span>:
+      <span class="str">"header  header  header"</span>
+      <span class="str">"nav     main    sidebar"</span>
+      <span class="str">"footer  footer  footer"</span>;
+  }
+}</pre>
+        </div>
+
+        <div class="visual-hint">
+          <strong>👁 What changes at each breakpoint</strong>
+          Mobile: everything stacks vertically in one column. Tablet: a 2-column
+          layout appears — main content and sidebar sit side by side. Desktop: a
+          full 3-column layout with a fixed-width left nav, flexible main area,
+          and right sidebar — like a real app!
+        </div>
+
+        <div class="pro-tip">
+          <div class="pro-tip-icon">⚡</div>
+          <div class="pro-tip-content">
+            <div class="pro-tip-label">Mobile First = Better Performance</div>
+            <p>
+              Always write CSS for <strong>mobile first</strong> (using
+              <code>min-width</code>). Mobile devices download the base styles
+              and stop. Desktop loads everything. Mobile-first means mobile gets
+              less CSS to process — <strong>faster loading on phones!</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Responsive Navigation</h4>
+          <ol>
+            <li>
+              Mobile: nav links should be hidden (display: none), a "☰ Menu"
+              button visible
+            </li>
+            <li>
+              Desktop (min-width: 768px): links visible in a row, "☰" button
+              hidden
+            </li>
+            <li>
+              Use a different background colour for the nav at each breakpoint
+            </li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            On mobile: only the hamburger button shows. On desktop: full nav
+            links appear in a row. Different background at each screen size.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 10 — FORM STYLING
+     ========================================================== -->
+      <section id="forms" class="topic-section">
+        <span class="section-number">10 / 13</span>
+        <h2 class="section-title">Form Styling</h2>
+        <p class="section-tagline">
+          Making inputs, buttons, and labels look polished and professional
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">📋</span>
+            <div class="card-title">Why Style Forms?</div>
+            <p>
+              Browser default form styles look terrible and different on every
+              browser. Custom CSS makes forms look clean, professional, and
+              <strong>trustworthy</strong>. Users judge your whole site by how
+              your forms look!
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🏪</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Imagine filling out a paper form — nice printed paper with clear
+              labels vs. a crumpled yellow sticky note. The information is the
+              same, but one feels <strong>professional and trustworthy</strong>,
+              the other feels sketchy. That's what form styling achieves.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Complete Form CSS</span>
+          </div>
+          <pre><span class="cmt">/* Reset default styles first */</span>
+<span class="sel">input, textarea, select, button</span> {
+  <span class="prop">font-family</span>: <span class="val">inherit</span>; <span class="cmt">/* use same font as rest of page */</span>
+  <span class="prop">font-size</span>: <span class="val">1rem</span>;
+  <span class="prop">outline</span>: <span class="val">none</span>;        <span class="cmt">/* remove browser's ugly blue outline (add custom one below!) */</span>
+}
+
+<span class="cmt">/* Labels */</span>
+<span class="sel">label</span> {
+  <span class="prop">display</span>: <span class="val">block</span>;         <span class="cmt">/* puts label on its own line */</span>
+  <span class="prop">font-weight</span>: <span class="val">600</span>;
+  <span class="prop">margin-bottom</span>: <span class="val">6px</span>;
+  <span class="prop">color</span>: <span class="val">#374151</span>;
+}
+
+<span class="cmt">/* Text inputs and textareas */</span>
+<span class="sel">input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea</span> {
+  <span class="prop">width</span>: <span class="val">100%</span>;
+  <span class="prop">padding</span>: <span class="val">12px 16px</span>;
+  <span class="prop">border</span>: <span class="val">2px solid #d1d5db</span>;
+  <span class="prop">border-radius</span>: <span class="val">8px</span>;
+  <span class="prop">background</span>: <span class="val">#fff</span>;
+  <span class="prop">color</span>: <span class="val">#111827</span>;
+  <span class="prop">transition</span>: <span class="val">border-color 0.2s, box-shadow 0.2s</span>;
+  <span class="prop">margin-bottom</span>: <span class="val">1rem</span>;
+}
+
+<span class="cmt">/* Focus state — shows user which field is active */</span>
+<span class="sel">input:focus,
+textarea:focus</span> {
+  <span class="prop">border-color</span>: <span class="val">#6366f1</span>;
+  <span class="prop">box-shadow</span>: <span class="val">0 0 0 3px rgba(99, 102, 241, 0.2)</span>;
+  <span class="cmt">/* ring effect — popular and accessible! */</span>
+}
+
+<span class="cmt">/* Placeholder text */</span>
+<span class="sel">input::placeholder</span> {
+  <span class="prop">color</span>: <span class="val">#9ca3af</span>;
+}
+
+<span class="cmt">/* Submit Button */</span>
+<span class="sel">button[type="submit"]</span> {
+  <span class="prop">display</span>: <span class="val">block</span>;
+  <span class="prop">width</span>: <span class="val">100%</span>;
+  <span class="prop">padding</span>: <span class="val">12px</span>;
+  <span class="prop">background</span>: <span class="val">linear-gradient(135deg, #6366f1, #8b5cf6)</span>;
+  <span class="prop">color</span>: <span class="val">#fff</span>;
+  <span class="prop">font-size</span>: <span class="val">1rem</span>;
+  <span class="prop">font-weight</span>: <span class="val">700</span>;
+  <span class="prop">border</span>: <span class="val">none</span>;
+  <span class="prop">border-radius</span>: <span class="val">8px</span>;
+  <span class="prop">cursor</span>: <span class="val">pointer</span>;
+  <span class="prop">transition</span>: <span class="val">opacity 0.2s, transform 0.15s</span>;
+}
+<span class="sel">button:hover</span>   { <span class="prop">opacity</span>: <span class="val">0.9</span>; <span class="prop">transform</span>: <span class="val">translateY(-2px)</span>; }
+<span class="sel">button:active</span>  { <span class="prop">transform</span>: <span class="val">translateY(0)</span>; } <span class="cmt">/* press-down effect */</span></pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Styled Form</div>
+          <div class="demo-area">
+            <form
+              class="demo-form"
+              style="max-width: 400px"
+              onsubmit="return false;"
+            >
+              <label>Full Name</label>
+              <input type="text" placeholder="Enter your name..." />
+              <label>Email Address</label>
+              <input type="email" placeholder="you@example.com" />
+              <label>Message</label>
+              <textarea rows="3" placeholder="Type your message..."></textarea>
+              <button type="submit">Send Message →</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="visual-hint">
+          <strong>👁 What you see on screen</strong>
+          Clean, professional form with soft borders. Click an input field — the
+          border turns purple/indigo with a glowing ring around it (the :focus
+          style). The button has a gradient background and lifts slightly when
+          you hover. Try clicking "Send Message"!
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Style a Login Form</h4>
+          <ol>
+            <li>
+              Create a centered white card (width 360px, padding 2rem,
+              border-radius 16px, box-shadow)
+            </li>
+            <li>
+              Inside: a heading, email input, password input, submit button
+            </li>
+            <li>Apply focus styles with a blue/indigo ring</li>
+            <li>Button should be full-width with a gradient background</li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            A polished login card centred on the page that looks
+            production-ready. Inputs highlight on focus. Button has a hover
+            effect.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 11 — TRANSFORM
+     ========================================================== -->
+      <section id="transform" class="topic-section">
+        <span class="section-number">11 / 13</span>
+        <h2 class="section-title">CSS Transform</h2>
+        <p class="section-tagline">
+          Move, rotate, scale, and skew elements without changing the layout
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🔄</span>
+            <div class="card-title">What is Transform?</div>
+            <p>
+              The <code>transform</code> property lets you visually change an
+              element — rotate it, make it bigger, move it, or tilt it. The key
+              thing:
+              <strong>the element still takes up its original space</strong>.
+              Only the visual appearance changes.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🪞</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Imagine looking at yourself in a <strong>funhouse mirror</strong>.
+              The mirror makes you look taller, shorter, rotated. But in
+              reality, you're standing in the same spot — you haven't moved.
+              Transform is like that mirror for HTML elements.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Transform Functions</span>
+          </div>
+          <pre><span class="sel">.box</span> {
+  <span class="cmt">/* TRANSLATE — move horizontally and/or vertically */</span>
+  <span class="prop">transform</span>: <span class="val">translateX(50px)</span>;     <span class="cmt">/* move right 50px */</span>
+  <span class="prop">transform</span>: <span class="val">translateY(-20px)</span>;    <span class="cmt">/* move up 20px */</span>
+  <span class="prop">transform</span>: <span class="val">translate(30px, 10px)</span>; <span class="cmt">/* right 30, down 10 */</span>
+
+  <span class="cmt">/* SCALE — make bigger or smaller */</span>
+  <span class="prop">transform</span>: <span class="val">scale(1.5)</span>;      <span class="cmt">/* 50% bigger */</span>
+  <span class="prop">transform</span>: <span class="val">scale(0.5)</span>;      <span class="cmt">/* 50% smaller */</span>
+  <span class="prop">transform</span>: <span class="val">scaleX(2)</span>;       <span class="cmt">/* twice as wide */</span>
+
+  <span class="cmt">/* ROTATE — spin around its centre */</span>
+  <span class="prop">transform</span>: <span class="val">rotate(45deg)</span>;   <span class="cmt">/* 45 degrees clockwise */</span>
+  <span class="prop">transform</span>: <span class="val">rotate(-90deg)</span>;  <span class="cmt">/* counterclockwise */</span>
+
+  <span class="cmt">/* SKEW — tilt/slant the element */</span>
+  <span class="prop">transform</span>: <span class="val">skewX(20deg)</span>;
+  <span class="prop">transform</span>: <span class="val">skewY(10deg)</span>;
+
+  <span class="cmt">/* COMBINE multiple transforms — ORDER MATTERS! */</span>
+  <span class="prop">transform</span>: <span class="val">translate(20px, -10px) rotate(15deg) scale(1.1)</span>;
+
+  <span class="cmt">/* TRANSFORM-ORIGIN — the pivot point for rotation/scale */</span>
+  <span class="prop">transform-origin</span>: <span class="val">center</span>;      <span class="cmt">/* default */</span>
+  <span class="prop">transform-origin</span>: <span class="val">top left</span>;    <span class="cmt">/* pivot from corner */</span>
+  <span class="prop">transform-origin</span>: <span class="val">50% 50%</span>;    <span class="cmt">/* same as center */</span>
+}
+
+<span class="cmt">/* Transform + Transition = smooth hover effects! */</span>
+<span class="sel">.card</span> {
+  <span class="prop">transition</span>: <span class="val">transform 0.3s ease</span>;
+}
+<span class="sel">.card:hover</span> {
+  <span class="prop">transform</span>: <span class="val">translateY(-8px) scale(1.02)</span>;
+  <span class="cmt">/* card lifts up on hover — a classic, satisfying effect */</span>
+}</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Transform Types</div>
+          <div class="demo-area">
+            <div class="demo-transform-row">
+              <div>
+                <div class="demo-transform-box">Normal</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 6px;
+                  "
+                >
+                  Original
+                </p>
+              </div>
+              <div>
+                <div class="demo-transform-box t-rotate">Rotate</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 6px;
+                  "
+                >
+                  rotate(25deg)
+                </p>
+              </div>
+              <div>
+                <div class="demo-transform-box t-scale">Scale</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 6px;
+                  "
+                >
+                  scale(1.3)
+                </p>
+              </div>
+              <div>
+                <div class="demo-transform-box t-translate">Translate</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 6px;
+                  "
+                >
+                  translateX(20px)
+                </p>
+              </div>
+              <div>
+                <div class="demo-transform-box t-skew">Skew</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 6px;
+                  "
+                >
+                  skewX(15deg)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pro-tip">
+          <div class="pro-tip-icon">⚡</div>
+          <div class="pro-tip-content">
+            <div class="pro-tip-label">Performance Tip</div>
+            <p>
+              <strong
+                >Always prefer <code>transform</code> over changing
+                <code>top/left/margin</code></strong
+              >
+              for movement. Transform is handled by the GPU (graphics card), not
+              the CPU — it's <strong>60× smoother</strong> and doesn't trigger
+              layout recalculations. Use <code>translate</code> for movement,
+              never tweak margins for animation!
+            </p>
+          </div>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Hover Card with Transform</h4>
+          <ol>
+            <li>Create 3 cards in a flex row</li>
+            <li>
+              On hover: <code>transform: translateY(-10px) scale(1.03)</code>
+            </li>
+            <li>
+              Add
+              <code
+                >transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32,
+                1.275)</code
+              >
+              for a bouncy effect
+            </li>
+            <li>Also add a <code>box-shadow</code> that grows on hover</li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            Cards that lift up and slightly zoom when hovered, with a bouncy
+            easing. Shadow grows as if the card is casting a longer shadow by
+            floating up.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 12 — ANIMATIONS
+     ========================================================== -->
+      <section id="animations" class="topic-section">
+        <span class="section-number">12 / 13</span>
+        <h2 class="section-title">CSS Animations</h2>
+        <p class="section-tagline">
+          @keyframes — bring your page to life without JavaScript
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🎬</span>
+            <div class="card-title">What are CSS Animations?</div>
+            <p>
+              CSS Animations let elements
+              <strong>change style over time automatically</strong> — no
+              JavaScript needed. You define <strong>keyframes</strong> (specific
+              moments in time) and CSS smoothly transitions between them in a
+              loop or once.
+            </p>
+          </div>
+          <div class="card analogy">
+            <span class="card-icon">🎞️</span>
+            <div class="card-title">Real-life Analogy</div>
+            <p>
+              Think of a <strong>flipbook</strong>. Each page is a keyframe — a
+              different position or state of the drawing. Flip the pages fast
+              and you see smooth movement. <code>@keyframes</code> are your
+              pages, CSS plays them automatically.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-banner">
+          <div class="compare-banner-icon">⚡</div>
+          <div>
+            <h3>Transition vs Animation — What's the difference?</h3>
+            <p>Both create smooth visual changes, but they work differently.</p>
+          </div>
+        </div>
+
+        <table class="compare-table">
+          <tr>
+            <th>Feature</th>
+            <th>transition</th>
+            <th>animation (@keyframes)</th>
+          </tr>
+          <tr>
+            <td>Trigger needed?</td>
+            <td>✅ Yes — hover, focus, class change</td>
+            <td>❌ No — plays automatically</td>
+          </tr>
+          <tr>
+            <td>Multiple steps?</td>
+            <td>❌ Only start → end (2 states)</td>
+            <td>✅ Unlimited keyframes (0%, 50%, 100%...)</td>
+          </tr>
+          <tr>
+            <td>Loops?</td>
+            <td>❌ No looping</td>
+            <td>✅ Yes — infinite or set count</td>
+          </tr>
+          <tr>
+            <td>Best for</td>
+            <td>Hover effects, state changes</td>
+            <td>Loading spinners, banners, continuous effects</td>
+          </tr>
+          <tr>
+            <td>Syntax</td>
+            <td><code>transition: property duration</code></td>
+            <td><code>@keyframes name { } animation: name duration</code></td>
+          </tr>
+        </table>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label"
+              >@keyframes Syntax + animation Property</span
+            >
+          </div>
+          <pre><span class="cmt">/* Step 1: Define WHAT changes at each keyframe */</span>
+<span class="kw">@keyframes</span> <span class="sel">slideIn</span> {
+  <span class="val">0%</span>   { <span class="prop">transform</span>: <span class="val">translateX(-100%)</span>; <span class="prop">opacity</span>: <span class="val">0</span>; }
+  <span class="val">100%</span> { <span class="prop">transform</span>: <span class="val">translateX(0)</span>;     <span class="prop">opacity</span>: <span class="val">1</span>; }
+}
+
+<span class="kw">@keyframes</span> <span class="sel">spin</span> {
+  <span class="val">from</span> { <span class="prop">transform</span>: <span class="val">rotate(0deg)</span>; }   <span class="cmt">/* from = 0%  */</span>
+  <span class="val">to</span>   { <span class="prop">transform</span>: <span class="val">rotate(360deg)</span>; } <span class="cmt">/* to   = 100% */</span>
+}
+
+<span class="kw">@keyframes</span> <span class="sel">colorPulse</span> {
+  <span class="val">0%</span>   { <span class="prop">background</span>: <span class="val">#6366f1</span>; }
+  <span class="val">50%</span>  { <span class="prop">background</span>: <span class="val">#ec4899</span>; }
+  <span class="val">100%</span> { <span class="prop">background</span>: <span class="val">#6366f1</span>; }
+}
+
+<span class="cmt">/* Step 2: Apply the animation to an element */</span>
+<span class="sel">.box</span> {
+  <span class="cmt">/* Longhand: */</span>
+  <span class="prop">animation-name</span>: <span class="val">slideIn</span>;
+  <span class="prop">animation-duration</span>: <span class="val">0.6s</span>;          <span class="cmt">/* how long one cycle takes */</span>
+  <span class="prop">animation-timing-function</span>: <span class="val">ease-out</span>; <span class="cmt">/* speed curve */</span>
+  <span class="prop">animation-delay</span>: <span class="val">0.2s</span>;             <span class="cmt">/* wait before starting */</span>
+  <span class="prop">animation-iteration-count</span>: <span class="val">infinite</span>; <span class="cmt">/* or 1, 2, 3... */</span>
+  <span class="prop">animation-direction</span>: <span class="val">alternate</span>;     <span class="cmt">/* bounce back and forth */</span>
+  <span class="prop">animation-fill-mode</span>: <span class="val">forwards</span>;      <span class="cmt">/* stay at end state when done */</span>
+
+  <span class="cmt">/* Shorthand: name | duration | easing | delay | iterations | direction | fill-mode */</span>
+  <span class="prop">animation</span>: <span class="val">spin 2s linear infinite</span>;
+  <span class="prop">animation</span>: <span class="val">slideIn 0.6s ease-out 0.2s forwards</span>;
+}
+
+<span class="cmt">/* TIMING FUNCTIONS (speed curves): */</span>
+<span class="cmt">   ease       = slow start, fast middle, slow end (default)
+   ease-in    = starts slow
+   ease-out   = ends slow
+   ease-in-out = slow start AND end
+   linear     = constant speed (good for spinning)
+   cubic-bezier(x1, y1, x2, y2) = custom curve! */</span></pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — CSS Animations Running Now</div>
+          <div class="demo-area">
+            <div class="demo-anim-row">
+              <div>
+                <div class="anim-slide-box">Slide</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 8px;
+                  "
+                >
+                  slide + color
+                </p>
+              </div>
+              <div>
+                <div class="anim-spin-box">Spin</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 8px;
+                  "
+                >
+                  rotate(360deg)
+                </p>
+              </div>
+              <div>
+                <div class="anim-pulse-box">Pulse</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 8px;
+                  "
+                >
+                  scale pulse
+                </p>
+              </div>
+              <div>
+                <div class="anim-bounce-box">↕</div>
+                <p
+                  style="
+                    font-family: sans-serif;
+                    font-size: 0.7rem;
+                    color: #6b7280;
+                    text-align: center;
+                    margin-top: 8px;
+                  "
+                >
+                  bounce
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-hint">
+          <strong>👁 What you see on screen</strong>
+          Four boxes running different animations simultaneously — all powered
+          purely by CSS. Red box slides and changes colour. Green circle spins
+          endlessly. Yellow box pulses in size. Purple ball bounces up and down.
+          Zero JavaScript involved!
+        </div>
+
+        <div class="highlight-box">
+          <h4>🎯 Staggered Animation — Entrance Effects</h4>
+          <p>
+            One of the most popular effects: items animate in one after another
+            using <code>animation-delay</code>:
+          </p>
+          <div class="code-block" style="margin-top: 1rem">
+            <div class="code-header">
+              <div class="code-dots">
+                <div class="code-dot"></div>
+                <div class="code-dot"></div>
+                <div class="code-dot"></div>
+              </div>
+            </div>
+            <pre><span class="kw">@keyframes</span> <span class="sel">fadeUp</span> {
+  <span class="val">from</span> { <span class="prop">opacity</span>: <span class="val">0</span>; <span class="prop">transform</span>: <span class="val">translateY(20px)</span>; }
+  <span class="val">to</span>   { <span class="prop">opacity</span>: <span class="val">1</span>; <span class="prop">transform</span>: <span class="val">translateY(0)</span>; }
+}
+
+<span class="sel">.card</span> { <span class="prop">animation</span>: <span class="val">fadeUp 0.5s ease-out forwards</span>; <span class="prop">opacity</span>: <span class="val">0</span>; }
+
+<span class="cmt">/* Each card starts 100ms later than the previous */</span>
+<span class="sel">.card:nth-child(1)</span> { <span class="prop">animation-delay</span>: <span class="val">0ms</span>; }
+<span class="sel">.card:nth-child(2)</span> { <span class="prop">animation-delay</span>: <span class="val">100ms</span>; }
+<span class="sel">.card:nth-child(3)</span> { <span class="prop">animation-delay</span>: <span class="val">200ms</span>; }</pre>
+          </div>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Loading Spinner + Animated Button</h4>
+          <ol>
+            <li>
+              Create a loading spinner: a 50px div with
+              <code>border-radius: 50%</code>, a thick border, with one border
+              side coloured — animate with infinite <code>rotate(360deg)</code>
+            </li>
+            <li>
+              Create a button that pulses (scale 1 → 1.05 → 1) infinitely using
+              <code>@keyframes</code>
+            </li>
+            <li>
+              Add a "typed text" effect: a blinking text cursor using
+              <code>@keyframes</code> to toggle opacity
+            </li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            A spinning loading indicator, a gently pulsing call-to-action
+            button, and a blinking text cursor — all CSS-only!
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     SECTION 13 — REUSABILITY
+     ========================================================== -->
+      <section id="reusability" class="topic-section">
+        <span class="section-number">13 / 13</span>
+        <h2 class="section-title">Reusability &amp; CSS Architecture</h2>
+        <p class="section-tagline">
+          Think in components — write CSS once, use everywhere (like React, but
+          in CSS)
+        </p>
+
+        <div class="cards-grid">
+          <div class="card what">
+            <span class="card-icon">🧩</span>
+            <div class="card-title">What is CSS Reusability?</div>
+            <p>
+              Instead of writing the same button styles 10 times, you write them
+              <strong>once as a class</strong> and apply it everywhere. This is
+              the foundation of every design system — like Bootstrap, Tailwind,
+              and Material UI.
+            </p>
+          </div>
+          <div class="card why">
+            <span class="card-icon">🏗️</span>
+            <div class="card-title">Why does it matter?</div>
+            <p>
+              Reusable CSS means: change one class, everything updates. No
+              hunting for duplicate styles. No inconsistency. This is exactly
+              how React component-based thinking works —
+              <strong>build one thing, reuse everywhere.</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="sub-heading">
+          CSS Custom Properties (Variables) — Your Design System
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label"
+              >CSS Variables — Define Once, Use Everywhere</span
+            >
+          </div>
+          <pre><span class="cmt">/* Define variables on :root — available everywhere */</span>
+<span class="sel">:root</span> {
+  <span class="cmt">/* Colors */</span>
+  <span class="prop">--color-primary</span>: <span class="val">#6366f1</span>;
+  <span class="prop">--color-primary-dark</span>: <span class="val">#4f46e5</span>;
+  <span class="prop">--color-success</span>: <span class="val">#22c55e</span>;
+  <span class="prop">--color-danger</span>: <span class="val">#ef4444</span>;
+  <span class="prop">--color-text</span>: <span class="val">#111827</span>;
+  <span class="prop">--color-muted</span>: <span class="val">#6b7280</span>;
+  <span class="prop">--color-bg</span>: <span class="val">#ffffff</span>;
+
+  <span class="cmt">/* Spacing scale */</span>
+  <span class="prop">--space-xs</span>: <span class="val">4px</span>;
+  <span class="prop">--space-sm</span>: <span class="val">8px</span>;
+  <span class="prop">--space-md</span>: <span class="val">16px</span>;
+  <span class="prop">--space-lg</span>: <span class="val">24px</span>;
+  <span class="prop">--space-xl</span>: <span class="val">48px</span>;
+
+  <span class="cmt">/* Radius */</span>
+  <span class="prop">--radius</span>: <span class="val">8px</span>;
+  <span class="prop">--radius-lg</span>: <span class="val">16px</span>;
+
+  <span class="cmt">/* Shadow */</span>
+  <span class="prop">--shadow</span>: <span class="val">0 4px 20px rgba(0, 0, 0, 0.08)</span>;
+
+  <span class="cmt">/* Typography */</span>
+  <span class="prop">--font-body</span>: <span class="val">'Inter', sans-serif</span>;
+  <span class="prop">--font-size-sm</span>: <span class="val">0.875rem</span>;
+  <span class="prop">--font-size-base</span>: <span class="val">1rem</span>;
+  <span class="prop">--font-size-lg</span>: <span class="val">1.25rem</span>;
+}
+
+<span class="cmt">/* USE them: */</span>
+<span class="sel">.button</span> {
+  <span class="prop">background</span>: <span class="val">var(--color-primary)</span>;
+  <span class="prop">padding</span>: <span class="val">var(--space-sm) var(--space-md)</span>;
+  <span class="prop">border-radius</span>: <span class="val">var(--radius)</span>;
+  <span class="prop">font-size</span>: <span class="val">var(--font-size-base)</span>;
+}
+
+<span class="cmt">/* Dark mode? Just change the variables! */</span>
+<span class="kw">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="val">dark</span>) {
+  <span class="sel">:root</span> {
+    <span class="prop">--color-text</span>: <span class="val">#f9fafb</span>;
+    <span class="prop">--color-bg</span>: <span class="val">#111827</span>;
+  }
+}</pre>
+        </div>
+
+        <div class="sub-heading">Utility Classes — The Tailwind Mindset</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">Build Your Own Utility Classes</span>
+          </div>
+          <pre><span class="cmt">/* BUTTON COMPONENT — base + variants */</span>
+<span class="sel">.btn</span> {                              <span class="cmt">/* base button */</span>
+  <span class="prop">display</span>: <span class="val">inline-flex</span>;
+  <span class="prop">align-items</span>: <span class="val">center</span>;
+  <span class="prop">gap</span>: <span class="val">8px</span>;
+  <span class="prop">padding</span>: <span class="val">10px 20px</span>;
+  <span class="prop">border</span>: <span class="val">none</span>;
+  <span class="prop">border-radius</span>: <span class="val">var(--radius)</span>;
+  <span class="prop">font-weight</span>: <span class="val">600</span>;
+  <span class="prop">cursor</span>: <span class="val">pointer</span>;
+  <span class="prop">transition</span>: <span class="val">all 0.2s</span>;
+}
+<span class="sel">.btn-primary</span> { <span class="prop">background</span>: <span class="val">var(--color-primary)</span>; <span class="prop">color</span>: <span class="val">white</span>; }
+<span class="sel">.btn-success</span> { <span class="prop">background</span>: <span class="val">var(--color-success)</span>; <span class="prop">color</span>: <span class="val">white</span>; }
+<span class="sel">.btn-danger</span>  { <span class="prop">background</span>: <span class="val">var(--color-danger)</span>;  <span class="prop">color</span>: <span class="val">white</span>; }
+<span class="sel">.btn-sm</span>      { <span class="prop">padding</span>: <span class="val">6px 14px</span>; <span class="prop">font-size</span>: <span class="val">0.85rem</span>; }
+<span class="sel">.btn-lg</span>      { <span class="prop">padding</span>: <span class="val">14px 28px</span>; <span class="prop">font-size</span>: <span class="val">1.1rem</span>; }
+
+<span class="cmt">/* SPACING UTILITIES */</span>
+<span class="sel">.mt-1</span> { <span class="prop">margin-top</span>: <span class="val">4px</span>; }
+<span class="sel">.mt-2</span> { <span class="prop">margin-top</span>: <span class="val">8px</span>; }
+<span class="sel">.mt-4</span> { <span class="prop">margin-top</span>: <span class="val">16px</span>; }
+<span class="sel">.p-4</span>  { <span class="prop">padding</span>: <span class="val">16px</span>; }
+<span class="sel">.p-8</span>  { <span class="prop">padding</span>: <span class="val">32px</span>; }
+
+<span class="cmt">/* TEXT UTILITIES */</span>
+<span class="sel">.text-center</span> { <span class="prop">text-align</span>: <span class="val">center</span>; }
+<span class="sel">.text-muted</span>  { <span class="prop">color</span>: <span class="val">var(--color-muted)</span>; }
+<span class="sel">.text-sm</span>     { <span class="prop">font-size</span>: <span class="val">0.875rem</span>; }
+<span class="sel">.font-bold</span>   { <span class="prop">font-weight</span>: <span class="val">700</span>; }
+
+<span class="cmt">/* LAYOUT UTILITIES */</span>
+<span class="sel">.flex</span>    { <span class="prop">display</span>: <span class="val">flex</span>; }
+<span class="sel">.flex-col</span>{ <span class="prop">flex-direction</span>: <span class="val">column</span>; }
+<span class="sel">.items-center</span> { <span class="prop">align-items</span>: <span class="val">center</span>; }
+<span class="sel">.gap-4</span>   { <span class="prop">gap</span>: <span class="val">16px</span>; }
+<span class="sel">.w-full</span>  { <span class="prop">width</span>: <span class="val">100%</span>; }
+<span class="sel">.hidden</span>  { <span class="prop">display</span>: <span class="val">none</span>; }</pre>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="demo-label">Live Output — Reusable Components</div>
+          <div class="demo-area demo-reuse">
+            <p style="font-weight: 600; color: #374151; margin-bottom: 10px">
+              Buttons with base .btn class + modifier classes:
+            </p>
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-success">Success</button>
+            <button class="btn btn-danger">Danger</button>
+            <br /><br />
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-primary">Default</button>
+            <button class="btn btn-primary btn-lg">Large</button>
+            <div class="card-demo">
+              <div class="card-demo-header">Reusable Card Component</div>
+              <div class="card-demo-body">
+                This card uses shared base styles. Any element can get this card
+                treatment by adding the right class.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-hint">
+          <strong>👁 What you see on screen</strong>
+          Multiple buttons in different colours and sizes — all sharing the same
+          base <code>.btn</code> class with only modifier classes changing the
+          colour and size. This is exactly how design systems like Bootstrap
+          work!
+        </div>
+
+        <div class="highlight-box">
+          <h4>🔑 The BEM Naming Convention</h4>
+          <p>
+            <strong>BEM = Block__Element--Modifier</strong> — a popular naming
+            system to keep CSS organised:
+          </p>
+          <ul style="margin-top: 0.5rem">
+            <li><code>.card</code> — the Block (component)</li>
+            <li><code>.card__title</code> — an Element inside the block</li>
+            <li><code>.card--featured</code> — a Modifier (variation)</li>
+            <li><code>.card__title--large</code> — element with modifier</li>
+          </ul>
+          <p style="margin-top: 0.75rem">
+            Keeps your class names descriptive and avoids conflicts between
+            components.
+          </p>
+        </div>
+
+        <div class="assignment">
+          <h4>Task: Build a Mini Design System</h4>
+          <ol>
+            <li>
+              Define 5 CSS variables: primary colour, danger colour, text
+              colour, radius, shadow
+            </li>
+            <li>Create a <code>.btn</code> base class + 3 colour variants</li>
+            <li>
+              Create a <code>.card</code> component with header and body
+              elements (BEM naming)
+            </li>
+            <li>
+              Create utility classes: <code>.text-center</code>,
+              <code>.mt-4</code>, <code>.flex</code>, <code>.gap-4</code>
+            </li>
+            <li>
+              Build a mini page using ONLY your design system — no hardcoded
+              colours!
+            </li>
+          </ol>
+          <div class="expected">
+            <strong>Expected Result</strong>
+            A consistent-looking mini page where you can change the entire
+            colour theme by editing just the <code>:root</code> variables. All
+            components look cohesive and professionally matched.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     FINAL PROJECT
+     ========================================================== -->
+      <section class="project-section" id="project">
+        <span class="section-number" style="color: #f7916a">Final Project</span>
+        <h2 class="section-title">Responsive Profile Card UI</h2>
+        <p class="section-tagline">
+          Combining everything: Flexbox, Grid, responsive design, animations,
+          and form styling in one polished component.
+        </p>
+
+        <div class="project-demo-area">
+          <div class="profile-card">
+            <div class="card-header">
+              <div class="profile-avatar">🧑‍💻</div>
+              <h2>Aryan Mehta</h2>
+              <p>Full Stack Developer · Mumbai</p>
+            </div>
+            <div class="card-body">
+              <div class="profile-stats">
+                <div class="p-stat">
+                  <strong>48</strong><span>Projects</span>
+                </div>
+                <div class="p-stat">
+                  <strong>12k</strong><span>Followers</span>
+                </div>
+                <div class="p-stat">
+                  <strong>4.9★</strong><span>Rating</span>
+                </div>
+              </div>
+              <div class="profile-skills">
+                <span class="profile-skill-tag">React</span>
+                <span class="profile-skill-tag">Node.js</span>
+                <span class="profile-skill-tag">CSS</span>
+                <span class="profile-skill-tag">DSA</span>
+                <span class="profile-skill-tag">Java</span>
+              </div>
+              <button class="profile-btn">Hire Me →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-heading">Full Code — HTML</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">index.html</span>
+          </div>
+          <pre><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>="<span class="str">en</span>"<span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>="<span class="str">UTF-8</span>"<span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>="<span class="str">viewport</span>" <span class="attr">content</span>="<span class="str">width=device-width, initial-scale=1.0</span>"<span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Profile Card<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>="<span class="str">stylesheet</span>" <span class="attr">href</span>="<span class="str">styles.css</span>"<span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="cmt">&lt;!-- Page background --&gt;</span>
+  <span class="tag">&lt;main</span> <span class="attr">class</span>="<span class="str">page</span>"<span class="tag">&gt;</span>
+
+    <span class="tag">&lt;div</span> <span class="attr">class</span>="<span class="str">profile-card</span>"<span class="tag">&gt;</span>
+
+      <span class="cmt">&lt;!-- Card Header with avatar --&gt;</span>
+      <span class="tag">&lt;header</span> <span class="attr">class</span>="<span class="str">card__header</span>"<span class="tag">&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class</span>="<span class="str">avatar</span>"<span class="tag">&gt;</span>🧑‍💻<span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;h1</span> <span class="attr">class</span>="<span class="str">card__name</span>"<span class="tag">&gt;</span>Aryan Mehta<span class="tag">&lt;/h1&gt;</span>
+        <span class="tag">&lt;p</span>  <span class="attr">class</span>="<span class="str">card__role</span>"<span class="tag">&gt;</span>Full Stack Developer · Mumbai<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;/header&gt;</span>
+
+      <span class="cmt">&lt;!-- Card Body --&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class</span>="<span class="str">card__body</span>"<span class="tag">&gt;</span>
+
+        <span class="cmt">&lt;!-- Stats row --&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class</span>="<span class="str">stats</span>"<span class="tag">&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>="<span class="str">stat</span>"<span class="tag">&gt;</span>
+            <span class="tag">&lt;strong&gt;</span>48<span class="tag">&lt;/strong&gt;</span>
+            <span class="tag">&lt;span&gt;</span>Projects<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>="<span class="str">stat</span>"<span class="tag">&gt;</span>
+            <span class="tag">&lt;strong&gt;</span>12k<span class="tag">&lt;/strong&gt;</span>
+            <span class="tag">&lt;span&gt;</span>Followers<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;div</span> <span class="attr">class</span>="<span class="str">stat</span>"<span class="tag">&gt;</span>
+            <span class="tag">&lt;strong&gt;</span>4.9★<span class="tag">&lt;/strong&gt;</span>
+            <span class="tag">&lt;span&gt;</span>Rating<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+
+        <span class="cmt">&lt;!-- Skill tags --&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class</span>="<span class="str">skills</span>"<span class="tag">&gt;</span>
+          <span class="tag">&lt;span</span> <span class="attr">class</span>="<span class="str">skill-tag</span>"<span class="tag">&gt;</span>React<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;span</span> <span class="attr">class</span>="<span class="str">skill-tag</span>"<span class="tag">&gt;</span>Node.js<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;span</span> <span class="attr">class</span>="<span class="str">skill-tag</span>"<span class="tag">&gt;</span>CSS<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;span</span> <span class="attr">class</span>="<span class="str">skill-tag</span>"<span class="tag">&gt;</span>DSA<span class="tag">&lt;/span&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+
+        <span class="cmt">&lt;!-- Contact form --&gt;</span>
+        <span class="tag">&lt;form</span> <span class="attr">class</span>="<span class="str">contact-form</span>"<span class="tag">&gt;</span>
+          <span class="tag">&lt;input</span> <span class="attr">type</span>="<span class="str">email</span>" <span class="attr">placeholder</span>="<span class="str">Your email...</span>"<span class="tag">&gt;</span>
+          <span class="tag">&lt;button</span> <span class="attr">type</span>="<span class="str">submit</span>"<span class="tag">&gt;</span>Hire Me →<span class="tag">&lt;/button&gt;</span>
+        <span class="tag">&lt;/form&gt;</span>
+
+      <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/main&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+        </div>
+
+        <div class="sub-heading">Full Code — CSS</div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dots">
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+              <div class="code-dot"></div>
+            </div>
+            <span class="code-label">styles.css — Fully Commented</span>
+          </div>
+          <pre><span class="cmt">/* ====== DESIGN TOKENS ====== */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--primary</span>: <span class="val">#667eea</span>;
+  <span class="prop">--primary-dark</span>: <span class="val">#764ba2</span>;
+  <span class="prop">--text</span>: <span class="val">#1f2937</span>;
+  <span class="prop">--muted</span>: <span class="val">#6b7280</span>;
+  <span class="prop">--border</span>: <span class="val">#e5e7eb</span>;
+  <span class="prop">--radius</span>: <span class="val">16px</span>;
+  <span class="prop">--shadow</span>: <span class="val">0 25px 60px rgba(0,0,0,0.25)</span>;
+}
+
+<span class="cmt">/* ====== RESET ====== */</span>
+<span class="sel">*, *::before, *::after</span> { <span class="prop">box-sizing</span>: <span class="val">border-box</span>; <span class="prop">margin</span>: <span class="val">0</span>; <span class="prop">padding</span>: <span class="val">0</span>; }
+
+<span class="cmt">/* ====== PAGE — full-height centred with gradient ====== */</span>
+<span class="sel">.page</span> {
+  <span class="prop">min-height</span>: <span class="val">100vh</span>;
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">justify-content</span>: <span class="val">center</span>;   <span class="cmt">/* horizontal center */</span>
+  <span class="prop">align-items</span>: <span class="val">center</span>;       <span class="cmt">/* vertical center   */</span>
+  <span class="prop">background</span>: <span class="val">linear-gradient(135deg, var(--primary), var(--primary-dark))</span>;
+  <span class="prop">padding</span>: <span class="val">2rem</span>;
+}
+
+<span class="cmt">/* ====== CARD — the white container ====== */</span>
+<span class="sel">.profile-card</span> {
+  <span class="prop">background</span>: <span class="val">#fff</span>;
+  <span class="prop">border-radius</span>: <span class="val">var(--radius)</span>;
+  <span class="prop">width</span>: <span class="val">100%</span>;
+  <span class="prop">max-width</span>: <span class="val">380px</span>;            <span class="cmt">/* looks good on all screens */</span>
+  <span class="prop">overflow</span>: <span class="val">hidden</span>;            <span class="cmt">/* clip header into card corners */</span>
+  <span class="prop">box-shadow</span>: <span class="val">var(--shadow)</span>;
+  <span class="prop">transition</span>: <span class="val">transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)</span>;
+  <span class="cmt">/* cubic-bezier gives a springy/bouncy hover feel */</span>
+}
+
+<span class="cmt">/* Card lifts up on hover — transform is smooth and GPU-accelerated */</span>
+<span class="sel">.profile-card:hover</span> {
+  <span class="prop">transform</span>: <span class="val">translateY(-12px) scale(1.02)</span>;
+}
+
+<span class="cmt">/* ====== HEADER — gradient with centred content ====== */</span>
+<span class="sel">.card__header</span> {
+  <span class="prop">background</span>: <span class="val">linear-gradient(135deg, var(--primary), var(--primary-dark))</span>;
+  <span class="prop">padding</span>: <span class="val">2.5rem 2rem 2rem</span>;
+  <span class="prop">text-align</span>: <span class="val">center</span>;
+  <span class="prop">color</span>: <span class="val">#fff</span>;
+}
+
+<span class="cmt">/* ====== AVATAR — animated pulsing circle ====== */</span>
+<span class="kw">@keyframes</span> <span class="sel">pulse</span> {
+  <span class="val">0%, 100%</span> { <span class="prop">transform</span>: <span class="val">scale(1)</span>; }
+  <span class="val">50%</span>       { <span class="prop">transform</span>: <span class="val">scale(1.06)</span>; }
+}
+
+<span class="sel">.avatar</span> {
+  <span class="prop">width</span>: <span class="val">90px</span>;
+  <span class="prop">height</span>: <span class="val">90px</span>;
+  <span class="prop">border-radius</span>: <span class="val">50%</span>;          <span class="cmt">/* makes it a circle */</span>
+  <span class="prop">background</span>: <span class="val">rgba(255,255,255,0.2)</span>;
+  <span class="prop">border</span>: <span class="val">4px solid rgba(255,255,255,0.5)</span>;
+  <span class="prop">margin</span>: <span class="val">0 auto 1rem</span>;         <span class="cmt">/* centre with margin: auto */</span>
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">align-items</span>: <span class="val">center</span>;
+  <span class="prop">justify-content</span>: <span class="val">center</span>;
+  <span class="prop">font-size</span>: <span class="val">2.5rem</span>;
+  <span class="prop">animation</span>: <span class="val">pulse 3s ease-in-out infinite</span>;
+}
+
+<span class="sel">.card__name</span> { <span class="prop">font-size</span>: <span class="val">1.4rem</span>; <span class="prop">font-weight</span>: <span class="val">700</span>; <span class="prop">margin-bottom</span>: <span class="val">4px</span>; }
+<span class="sel">.card__role</span> { <span class="prop">font-size</span>: <span class="val">0.9rem</span>; <span class="prop">opacity</span>: <span class="val">0.8</span>; }
+
+<span class="cmt">/* ====== BODY ====== */</span>
+<span class="sel">.card__body</span> { <span class="prop">padding</span>: <span class="val">1.5rem</span>; }
+
+<span class="cmt">/* ====== STATS — Flex row of 3 ====== */</span>
+<span class="sel">.stats</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;               <span class="cmt">/* 3 stats in a row */</span>
+  <span class="prop">justify-content</span>: <span class="val">space-around</span>;
+  <span class="prop">border</span>: <span class="val">1px solid var(--border)</span>;
+  <span class="prop">border-radius</span>: <span class="val">10px</span>;
+  <span class="prop">padding</span>: <span class="val">1rem</span>;
+  <span class="prop">margin-bottom</span>: <span class="val">1.25rem</span>;
+}
+<span class="sel">.stat</span>         { <span class="prop">text-align</span>: <span class="val">center</span>; }
+<span class="sel">.stat strong</span>  { <span class="prop">display</span>: <span class="val">block</span>; <span class="prop">font-size</span>: <span class="val">1.3rem</span>; <span class="prop">color</span>: <span class="val">var(--primary)</span>; }
+<span class="sel">.stat span</span>    { <span class="prop">font-size</span>: <span class="val">0.72rem</span>; <span class="prop">color</span>: <span class="val">var(--muted)</span>; <span class="prop">text-transform</span>: <span class="val">uppercase</span>; }
+
+<span class="cmt">/* ====== SKILLS — Flex wrap of tags ====== */</span>
+<span class="sel">.skills</span>    { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">flex-wrap</span>: <span class="val">wrap</span>; <span class="prop">gap</span>: <span class="val">6px</span>; <span class="prop">margin-bottom</span>: <span class="val">1.25rem</span>; }
+<span class="sel">.skill-tag</span> {
+  <span class="prop">background</span>: <span class="val">#ede9fe</span>;
+  <span class="prop">color</span>: <span class="val">#7c3aed</span>;
+  <span class="prop">padding</span>: <span class="val">5px 12px</span>;
+  <span class="prop">border-radius</span>: <span class="val">999px</span>;    <span class="cmt">/* pill shape */</span>
+  <span class="prop">font-size</span>: <span class="val">0.78rem</span>;
+  <span class="prop">font-weight</span>: <span class="val">600</span>;
+  <span class="prop">transition</span>: <span class="val">background 0.2s, transform 0.2s</span>;
+}
+<span class="sel">.skill-tag:hover</span> {
+  <span class="prop">background</span>: <span class="val">#7c3aed</span>;
+  <span class="prop">color</span>: <span class="val">#fff</span>;
+  <span class="prop">transform</span>: <span class="val">scale(1.05)</span>;
+}
+
+<span class="cmt">/* ====== FORM — email + submit ====== */</span>
+<span class="sel">.contact-form</span>       { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">gap</span>: <span class="val">8px</span>; }
+<span class="sel">.contact-form input</span> {
+  <span class="prop">flex</span>: <span class="val">1</span>;                   <span class="cmt">/* take remaining space */</span>
+  <span class="prop">padding</span>: <span class="val">10px 14px</span>;
+  <span class="prop">border</span>: <span class="val">2px solid var(--border)</span>;
+  <span class="prop">border-radius</span>: <span class="val">8px</span>;
+  <span class="prop">font-size</span>: <span class="val">0.9rem</span>;
+  <span class="prop">outline</span>: <span class="val">none</span>;
+  <span class="prop">transition</span>: <span class="val">border-color 0.2s</span>;
+}
+<span class="sel">.contact-form input:focus</span> { <span class="prop">border-color</span>: <span class="val">var(--primary)</span>; }
+<span class="sel">.contact-form button</span> {
+  <span class="prop">background</span>: <span class="val">linear-gradient(135deg, var(--primary), var(--primary-dark))</span>;
+  <span class="prop">color</span>: <span class="val">#fff</span>;
+  <span class="prop">padding</span>: <span class="val">10px 18px</span>;
+  <span class="prop">border</span>: <span class="val">none</span>;
+  <span class="prop">border-radius</span>: <span class="val">8px</span>;
+  <span class="prop">font-weight</span>: <span class="val">700</span>;
+  <span class="prop">cursor</span>: <span class="val">pointer</span>;
+  <span class="prop">transition</span>: <span class="val">transform 0.2s, opacity 0.2s</span>;
+  <span class="prop">white-space</span>: <span class="val">nowrap</span>;
+}
+<span class="sel">.contact-form button:hover</span> {
+  <span class="prop">transform</span>: <span class="val">translateY(-2px)</span>;
+  <span class="prop">opacity</span>: <span class="val">0.9</span>;
+}
+
+<span class="cmt">/* ====== RESPONSIVE — stack on small screens ====== */</span>
+<span class="kw">@media</span> (<span class="prop">max-width</span>: <span class="val">480px</span>) {
+  <span class="sel">.page</span>           { <span class="prop">padding</span>: <span class="val">1rem</span>; <span class="prop">align-items</span>: <span class="val">flex-start</span>; }
+  <span class="sel">.contact-form</span>   { <span class="prop">flex-direction</span>: <span class="val">column</span>; }
+  <span class="sel">.contact-form button</span> { <span class="prop">width</span>: <span class="val">100%</span>; <span class="prop">padding</span>: <span class="val">12px</span>; }
+}</pre>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 2rem">
+          <h4>🔍 What CSS Concepts Does This Project Use?</h4>
+          <ul class="step-list">
+            <li>
+              <strong>CSS Variables</strong> — <code>:root</code> with design
+              tokens for colours, radius, and shadow
+            </li>
+            <li>
+              <strong>Flexbox</strong> — Page centring, stats row, skills row,
+              contact form layout
+            </li>
+            <li>
+              <strong>Transform + Transition</strong> — Card hover lift effect
+              with bouncy cubic-bezier
+            </li>
+            <li>
+              <strong>Animation (@keyframes)</strong> — Avatar pulse animation
+              running on load
+            </li>
+            <li>
+              <strong>Form Styling</strong> — Inline form with focus states and
+              hover button
+            </li>
+            <li>
+              <strong>Responsive</strong> — Media query for small screens: form
+              stacks vertically
+            </li>
+            <li>
+              <strong>BEM naming</strong> — <code>.card__header</code>,
+              <code>.card__name</code>, <code>.card__body</code>
+            </li>
+            <li>
+              <strong>Hover states</strong> — Card, skill tags, and button all
+              have hover effects
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+     QUICK REVISION
+     ========================================================== -->
+      <section id="revision" class="topic-section">
+        <span class="section-number">📋</span>
+        <h2 class="section-title">Quick Revision</h2>
+        <p class="section-tagline">
+          Everything you've learnt — one page summary
+        </p>
+
+        <div class="revision-grid">
+          <div class="revision-chip">
+            <strong>Selectors</strong>element, .class, #id, *, a:hover, .parent
+            .child
+          </div>
+          <div class="revision-chip">
+            <strong>Colors</strong>named, #hex, rgb(), rgba(), hsl(),
+            var(--custom)
+          </div>
+          <div class="revision-chip">
+            <strong>Units</strong>px (fixed), rem (root-relative), % (parent),
+            vw/vh (viewport), fr (grid)
+          </div>
+          <div class="revision-chip">
+            <strong>Typography</strong>font-family, font-size, font-weight,
+            line-height, letter-spacing, text-align
+          </div>
+          <div class="revision-chip">
+            <strong>Box Model</strong>content → padding → border → margin. Use
+            box-sizing: border-box always!
+          </div>
+          <div class="revision-chip">
+            <strong>Display</strong>block (full row), inline (text flow),
+            inline-block (inline + width/height), none (hidden)
+          </div>
+          <div class="revision-chip">
+            <strong>Flexbox</strong>display:flex, flex-direction,
+            justify-content, align-items, gap, flex-wrap, flex:1
+          </div>
+          <div class="revision-chip">
+            <strong>Grid</strong>display:grid, grid-template-columns,
+            repeat(auto-fill, minmax()), grid-area, span
+          </div>
+          <div class="revision-chip">
+            <strong>Flexbox vs Grid</strong>Flex = 1D (rows or cols). Grid = 2D
+            (rows AND cols). Use both together!
+          </div>
+          <div class="revision-chip">
+            <strong>Position</strong>static(default), relative(shift self),
+            absolute(relative to parent), fixed(viewport), sticky
+          </div>
+          <div class="revision-chip">
+            <strong>z-index</strong>Controls stacking order. Only works on
+            positioned elements. Higher = in front.
+          </div>
+          <div class="revision-chip">
+            <strong>Responsive</strong>viewport meta tag, max-width, min-width,
+            flex-wrap, auto-fill, clamp()
+          </div>
+          <div class="revision-chip">
+            <strong>Media Queries</strong>@media (min-width: 768px) { } — Mobile
+            First: use min-width!
+          </div>
+          <div class="revision-chip">
+            <strong>Form Styling</strong>Reset outline, custom border, :focus
+            ring with box-shadow, transition on border-color
+          </div>
+          <div class="revision-chip">
+            <strong>Transform</strong>translate, scale, rotate, skew.
+            GPU-powered. No layout recalc!
+          </div>
+          <div class="revision-chip">
+            <strong>Transition vs Animation</strong>Transition = triggered
+            change. Animation = automatic with @keyframes loops.
+          </div>
+          <div class="revision-chip">
+            <strong>@keyframes</strong>Define %, use animation: name duration
+            timing iterations. animation-delay for stagger.
+          </div>
+          <div class="revision-chip">
+            <strong>Variables</strong>:root { --name: value; } → var(--name).
+            Change theme in one place!
+          </div>
+          <div class="revision-chip">
+            <strong>Reusability</strong>.btn + .btn-primary. BEM naming:
+            .block__element--modifier. Design systems!
+          </div>
+          <div class="revision-chip">
+            <strong>box-sizing</strong>border-box: padding included in width.
+            Always set on * { }
+          </div>
+          <div class="revision-chip">
+            <strong>margin: 0 auto</strong>Centre a block element horizontally.
+            Width must be set!
+          </div>
+          <div class="revision-chip">
+            <strong>clamp()</strong>clamp(min, preferred, max) — font-size that
+            grows/shrinks with viewport.
+          </div>
+          <div class="revision-chip">
+            <strong>overflow: hidden</strong>Hide content that goes outside the
+            element. Also clips border-radius!
+          </div>
+          <div class="revision-chip">
+            <strong>cubic-bezier</strong>Custom animation timing.
+            cubic-bezier(0.175, 0.885, 0.32, 1.275) = springy!
+          </div>
+        </div>
+
+        <div class="pro-tip" style="margin-top: 2rem">
+          <div class="pro-tip-icon">🏆</div>
+          <div class="pro-tip-content">
+            <div class="pro-tip-label">Your Next Steps</div>
+            <p>
+              1. <strong>Build the final project</strong> from scratch without
+              looking at the code<br />
+              2. Recreate a real website's card or section using only what
+              you've learnt<br />
+              3. Explore <strong>CSS frameworks</strong>: Tailwind CSS (utility
+              classes), Bootstrap (pre-built components)<br />
+              4. Learn <strong>SCSS/Sass</strong> — CSS with variables, nesting,
+              and functions built in<br />
+              5. Dive into <strong>CSS Grid</strong> advanced: subgrid, masonry
+              layout<br />
+              6. Practice with <strong>DevTools</strong> — edit CSS live in the
+              browser on real sites
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+     FOOTER
+     ========================================================= -->
+    <footer>
+      <p>Built with ❤️ by Mr Neelapu for students everywhere</p>
+      <p style="margin-top: 0.5rem">
+        CSS — <strong>Beginner to Intermediate</strong> · 13 Topics · 13
+        Assignments · 1 Final Project
+      </p>
+      <p style="margin-top: 0.5rem; font-size: 0.75rem">
+        Now go build something beautiful. 🚀
+      </p>
+    </footer>
+  </body>
+</html>
